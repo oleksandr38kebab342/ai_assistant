@@ -1,0 +1,84 @@
+{
+  "code": "de",
+  "name": "German",
+  "nativeName": "Deutsch",
+  "detect": {
+    "script": "Latn",
+    "letters": "äöüß",
+    "words": [
+      "wo", "wie", "was", "wer", "wann", "warum", "welche", "welcher", "welches", "wieviel", "ist", "sind", "bin", "bist",
+      "der", "die", "das", "und", "ich", "sie", "wir", "ihr", "haben", "hat", "habt", "kann", "können", "kostet", "kosten",
+      "danke", "bitte", "hallo", "guten", "morgen", "abend", "ja", "nein", "nicht", "kein", "keine", "es", "gibt", "mit",
+      "bei", "nach", "für", "auf", "von", "zu", "zum", "zur", "im", "am", "ein", "eine", "einen", "mein", "meine", "öffnungszeiten",
+      "heute", "preis", "preise", "telefon", "adresse", "termin", "bezahlen", "parken"
+    ]
+  },
+  "chat": {
+    "nameRefusal": "Das kann ich anhand der Materialien dieser Website nicht bestätigen. Deshalb antworte ich lieber nicht, als den falschen Namen zu nennen. Bitte formulieren Sie die Frage um oder sehen Sie die passende Seite an.",
+    "emptyAnswer": "Ich konnte keine Antwort formulieren. Bitte formulieren Sie die Frage um.",
+    "blockedAnswer": "Ich kann diese Antwort nicht anzeigen, weil sie Daten enthält, die nicht offengelegt werden dürfen.",
+    "queuedForAdmin": " Die Frage wurde an den Administrator weitergeleitet; die Antwort erscheint hier.",
+    "notInMaterials": "Dazu steht nichts in den Materialien dieser Website. Wenn es um die Website geht, formulieren Sie die Frage bitte anders.",
+    "listIntro": "Das steht auf den Seiten der Website:"
+  },
+  "smalltalk": {
+    "greetings": ["hallo", "hi", "hey", "guten\\s+(morgen|tag|abend)", "servus", "moin"],
+    "reactions": [
+      "danke\\p{L}*", "danke\\s+schön", "vielen\\s+dank", "dankeschön", "ok(ay)?", "gut", "super", "toll", "prima", "klar", "verstanden",
+      "alles\\s+klar", "ja", "nein", "haha\\p{L}*", "ha+", "tschüss", "auf\\s+wiedersehen", "bis\\s+bald"
+    ],
+    "chitchat": ["wie\\s+geht\\s+(es\\s+)?dir", "wer\\s+bist\\s+du", "was\\s+kannst\\s+du", "erzähl\\s+(mir\\s+)?einen\\s+witz", "bist\\s+du\\s+(ein\\s+)?(bot|mensch|roboter)"]
+  },
+  "errors": {
+    "llm_busy": "Der Assistent bearbeitet gerade viele Anfragen. Bitte versuchen Sie es in einer Minute erneut.",
+    "client_closed": "Die Anfrage wurde abgebrochen.",
+    "llm_timeout": "Der Assistent hat nicht rechtzeitig geantwortet. Bitte versuchen Sie es erneut oder formulieren Sie die Frage kürzer.",
+    "llm_unavailable": "Der Assistent ist vorübergehend nicht verfügbar. Bitte versuchen Sie es etwas später erneut.",
+    "search_unavailable": "Die Suche ist vorübergehend nicht verfügbar. Bitte versuchen Sie es etwas später erneut.",
+    "internal_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "rate_limited": "Zu viele Anfragen. Bitte versuchen Sie es in {seconds} s erneut.",
+    "client_busy": "Ihre vorherige Anfrage wird noch beantwortet. Bitte warten Sie oder wiederholen Sie die Anfrage in einigen Sekunden.",
+    "message_empty": "Bitte geben Sie eine Frage ein.",
+    "message_too_long": "Die Frage ist zu lang: höchstens {max} Zeichen.",
+    "invalid_conversation": "Dieses Gespräch kann nicht fortgesetzt werden. Bitte beginnen Sie ein neues.",
+    "body_too_large": "Die Anfrage ist zu groß.",
+    "invalid_request": "Die Anfrage konnte nicht gelesen werden. Bitte versuchen Sie es erneut."
+  },
+  "widget": {
+    "title": "KI-Assistent",
+    "subtitle": "Antwortet anhand der Inhalte der Website",
+    "greeting": "Guten Tag! Ich beantworte Fragen anhand der Inhalte dieser Website. Wie kann ich helfen?",
+    "placeholder": "Stellen Sie Ihre Frage…",
+    "inputLabel": "Ihre Frage",
+    "send": "Senden",
+    "stop": "Antwort stoppen",
+    "newChat": "Neues Gespräch",
+    "close": "Chat schließen",
+    "open": "Chat mit dem KI-Assistenten öffnen",
+    "typing": "Der Assistent schreibt",
+    "sources": "Quellen:",
+    "sourceFallback": "Seite",
+    "retry": "Erneut versuchen",
+    "note": "Antworten werden automatisch anhand der Inhalte der Website erstellt",
+    "stopped": "*Antwort gestoppt.*",
+    "failed": "Die Antwort konnte nicht abgerufen werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "connectionLost": "Die Verbindung wurde unterbrochen. Bitte versuchen Sie es erneut.",
+    "navLabel": "KI-Assistent"
+  },
+  "page": {
+    "title": "KI-Assistent",
+    "subtitle": "Kennt die Inhalte der Website.",
+    "home": "Zur Website",
+    "heading": "Stellen Sie eine Frage",
+    "intro": "Fragen Sie zu allem, was auf dieser Website veröffentlicht ist.",
+    "note": "Antworten werden automatisch erstellt. Prüfen Sie wichtige Angaben anhand der Quellen.",
+    "sorry": "Entschuldigung, ich konnte keine Antwort formulieren."
+  },
+  "notNames": {
+    "prefixLength": 4,
+    "prefixed": [],
+    "whole": [
+      "frau", "herr"
+    ]
+  }
+}

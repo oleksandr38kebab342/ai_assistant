@@ -1,0 +1,892 @@
+{
+  "drupal": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Головна",
+        "url": "/",
+        "content": "Громада Зелений Гай об'єднує три села та понад чотири тисячі мешканців, які разом дбають про парки й дороги.\n\nАдміністрація працює за графіком із понеділка по п'ятницю, а звернення приймаються також онлайн.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "pro-gromadu",
+        "title": "Про громаду",
+        "url": "/pro-gromadu/",
+        "content": "Виконавчий комітет засідає щочетверга о десятій годині, а всі протоколи публікуються у вільному доступі.\n\nГромада має власний бюджет, який щороку обговорюється на відкритих слуханнях у сільському клубі.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-gromadu"
+      },
+      {
+        "document_id": "novyny/zapusk-programy",
+        "title": "Запуск програми підтримки фермерів",
+        "url": "/novyny/zapusk-programy/",
+        "content": "У квітні відкривається нова програма підтримки молодих фермерів, заявки приймаються до кінця місяця.\n\nГрант становить до ста тисяч гривень на техніку та насіння, а комісія розгляне кожну заявку протягом місяця.",
+        "source_type": "news",
+        "language": "uk",
+        "category": "novyny"
+      }
+    ],
+    "skipped": [
+      {
+        "source": "ORIGIN/user/login/",
+        "reason": "excluded by config"
+      }
+    ],
+    "warnings": [],
+    "incomplete": []
+  },
+  "drupal (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Головна",
+        "url": "ORIGIN/",
+        "content": "Громада Зелений Гай об'єднує три села та понад чотири тисячі мешканців, які разом дбають про парки й дороги.\n\nАдміністрація працює за графіком із понеділка по п'ятницю, а звернення приймаються також онлайн.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/pro-gromadu",
+        "title": "Про громаду",
+        "url": "ORIGIN/pro-gromadu/",
+        "content": "Виконавчий комітет засідає щочетверга о десятій годині, а всі протоколи публікуються у вільному доступі.\n\nГромада має власний бюджет, який щороку обговорюється на відкритих слуханнях у сільському клубі.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-gromadu"
+      },
+      {
+        "document_id": "HOST/novyny/zapusk-programy",
+        "title": "Запуск програми підтримки фермерів",
+        "url": "ORIGIN/novyny/zapusk-programy/",
+        "content": "У квітні відкривається нова програма підтримки молодих фермерів, заявки приймаються до кінця місяця.\n\nГрант становить до ста тисяч гривень на техніку та насіння, а комісія розгляне кожну заявку протягом місяця.",
+        "source_type": "news",
+        "language": "uk",
+        "category": "novyny"
+      }
+    ],
+    "skipped": [
+      {
+        "source": "ORIGIN/user/login/",
+        "reason": "excluded by config"
+      }
+    ],
+    "warnings": [],
+    "incomplete": []
+  },
+  "hugo": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Welcome",
+        "url": "/",
+        "content": "These notes collect practical guides for building small static websites with the Hugo generator and free hosting.\n\nEach guide is short, tested on a clean machine and linked to the exact version of the tool it describes.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "about",
+        "title": "About this site",
+        "url": "/about/",
+        "content": "The author writes about open source tooling and keeps every article in plain Markdown files under version control.\n\nComments are welcome through the repository issues, and corrections are merged within a few days.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about"
+      },
+      {
+        "document_id": "news/release-2026",
+        "title": "Release 2026 notes",
+        "url": "/news/release-2026/",
+        "content": "14 February 2026\n\nRelease 2026 adds a faster image pipeline, a new search index and an updated theme for mobile reading.\n\nExisting sites keep working without changes, and the upgrade guide lists the two settings that were renamed.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news",
+        "published_at": "2026-02-14T00:00:00.000Z"
+      },
+      {
+        "document_id": "guides/install",
+        "title": "Install the tools",
+        "url": "/guides/install/",
+        "content": "Download the single binary, put it on your path and check the version before creating the first site.\n\nhugo version\n\nPackages for Windows, macOS and Linux are listed on the release page, and the checksum file must match.",
+        "source_type": "page",
+        "language": "en",
+        "category": "guides"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "hugo (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Welcome",
+        "url": "ORIGIN/",
+        "content": "These notes collect practical guides for building small static websites with the Hugo generator and free hosting.\n\nEach guide is short, tested on a clean machine and linked to the exact version of the tool it describes.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/about",
+        "title": "About this site",
+        "url": "ORIGIN/about/",
+        "content": "The author writes about open source tooling and keeps every article in plain Markdown files under version control.\n\nComments are welcome through the repository issues, and corrections are merged within a few days.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about"
+      },
+      {
+        "document_id": "HOST/news/release-2026",
+        "title": "Release 2026 notes",
+        "url": "ORIGIN/news/release-2026/",
+        "content": "14 February 2026\n\nRelease 2026 adds a faster image pipeline, a new search index and an updated theme for mobile reading.\n\nExisting sites keep working without changes, and the upgrade guide lists the two settings that were renamed.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news",
+        "published_at": "2026-02-14T00:00:00.000Z"
+      },
+      {
+        "document_id": "HOST/guides/install",
+        "title": "Install the tools",
+        "url": "ORIGIN/guides/install/",
+        "content": "Download the single binary, put it on your path and check the version before creating the first site.\n\nhugo version\n\nPackages for Windows, macOS and Linux are listed on the release page, and the checksum file must match.",
+        "source_type": "page",
+        "language": "en",
+        "category": "guides"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "joomla": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Welcome",
+        "url": "/",
+        "content": "Created: 01 March 2026\n\nHarbor Library lends books, audiobooks and board games to every resident of the district, and membership is free.\n\nChildren, students and retired readers can borrow up to twelve items for three weeks, renewed online.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "about-us",
+        "title": "About us",
+        "url": "/about-us/",
+        "content": "The library was founded in 1952 in a former schoolhouse and moved to its current building in 2011.\n\nToday the staff of six run a children's section, a local history archive and a small makerspace on Fridays.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about-us"
+      },
+      {
+        "document_id": "news/library-open-day",
+        "title": "Library open day",
+        "url": "/news/library-open-day/",
+        "content": "Created: 20 March 2026\n\nOn Saturday the library opens its doors from nine in the morning, with guided tours and a children's reading hour.\n\nVisitors can sign up for a free library card at the desk and try the new board game collection.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "joomla (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Welcome",
+        "url": "ORIGIN/",
+        "content": "Created: 01 March 2026\n\nHarbor Library lends books, audiobooks and board games to every resident of the district, and membership is free.\n\nChildren, students and retired readers can borrow up to twelve items for three weeks, renewed online.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/about-us",
+        "title": "About us",
+        "url": "ORIGIN/about-us/",
+        "content": "The library was founded in 1952 in a former schoolhouse and moved to its current building in 2011.\n\nToday the staff of six run a children's section, a local history archive and a small makerspace on Fridays.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about-us"
+      },
+      {
+        "document_id": "HOST/news/library-open-day",
+        "title": "Library open day",
+        "url": "ORIGIN/news/library-open-day/",
+        "content": "Created: 20 March 2026\n\nOn Saturday the library opens its doors from nine in the morning, with guided tours and a children's reading hour.\n\nVisitors can sign up for a free library card at the desk and try the new board game collection.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "legacy-cp1251": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Головна",
+        "url": "/",
+        "content": "# Сільська рада\n\nСільська рада відкрила новий центр надання адміністративних послуг, де можна отримати довідки без черги.\n\nЗаявки на земельні питання приймаються у четвер, а відповідь надсилається поштою протягом тижня.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "pro-nas",
+        "title": "Про нас",
+        "url": "/pro-nas/",
+        "content": "# Про громаду\n\nГромада налічує близько трьох тисяч мешканців, а бюджет щороку затверджується на відкритій сесії ради.\n\nТериторія громади включає три села, ліс і невеликий ставок, який доглядає місцевий клуб рибалок.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas"
+      },
+      {
+        "document_id": "kontakty",
+        "title": "Контакти",
+        "url": "/kontakty/",
+        "content": "# Контакти ради\n\nПрийом громадян у секретаря ради відбувається щосереди з дев'ятої до шістнадцятої години.\n\nТелефон приймальні 044 555 00 11, електронна пошта ради зазначена на першій сторінці сайту.",
+        "source_type": "contact",
+        "language": "uk",
+        "category": "kontakty"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "legacy-cp1251 (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Головна",
+        "url": "ORIGIN/",
+        "content": "# Сільська рада\n\nСільська рада відкрила новий центр надання адміністративних послуг, де можна отримати довідки без черги.\n\nЗаявки на земельні питання приймаються у четвер, а відповідь надсилається поштою протягом тижня.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/pro-nas",
+        "title": "Про нас",
+        "url": "ORIGIN/pro-nas/",
+        "content": "# Про громаду\n\nГромада налічує близько трьох тисяч мешканців, а бюджет щороку затверджується на відкритій сесії ради.\n\nТериторія громади включає три села, ліс і невеликий ставок, який доглядає місцевий клуб рибалок.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas"
+      },
+      {
+        "document_id": "HOST/kontakty",
+        "title": "Контакти",
+        "url": "ORIGIN/kontakty/",
+        "content": "# Контакти ради\n\nПрийом громадян у секретаря ради відбувається щосереди з дев'ятої до шістнадцятої години.\n\nТелефон приймальні 044 555 00 11, електронна пошта ради зазначена на першій сторінці сайту.",
+        "source_type": "contact",
+        "language": "uk",
+        "category": "kontakty"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "next-csr": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Home",
+        "url": "/",
+        "content": "Northwind Notes is a client-rendered demo for a small team that tracks shipments, invoices and warehouse stock in one place.\n\nStart a free trial and import your first warehouse in about ten minutes, no card needed.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "about",
+        "title": "About",
+        "url": "/about/",
+        "content": "The team has built inventory software for regional distributors since 2015 and supports every customer by phone and chat.\n\nMost of the engineers started in warehouses, so the screens are designed for gloves and bad lighting.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about"
+      },
+      {
+        "document_id": "news/new-platform",
+        "title": "New platform release",
+        "url": "/news/new-platform/",
+        "content": "New platform release\n\nThe new platform release lets warehouse staff scan pallets with a phone camera and sync the counts within seconds.\n\nExisting scanners keep working, and the migration takes one evening for a site of any size.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "next-csr (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Home",
+        "url": "ORIGIN/",
+        "content": "Northwind Notes is a client-rendered demo for a small team that tracks shipments, invoices and warehouse stock in one place.\n\nStart a free trial and import your first warehouse in about ten minutes, no card needed.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/about",
+        "title": "About",
+        "url": "ORIGIN/about/",
+        "content": "The team has built inventory software for regional distributors since 2015 and supports every customer by phone and chat.\n\nMost of the engineers started in warehouses, so the screens are designed for gloves and bad lighting.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about"
+      },
+      {
+        "document_id": "HOST/news/new-platform",
+        "title": "New platform release",
+        "url": "ORIGIN/news/new-platform/",
+        "content": "New platform release\n\nThe new platform release lets warehouse staff scan pallets with a phone camera and sync the counts within seconds.\n\nExisting scanners keep working, and the migration takes one evening for a site of any size.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "next-ssr": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Курси",
+        "url": "/",
+        "content": "Курси Next-школи тривають від шести тижнів і поєднують відеоуроки з практичними проєктами під наглядом наставника.\n\nКожен модуль завершується перевіркою коду, а фінальний проєкт можна показати роботодавцям.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "pro-nas",
+        "title": "Про нас",
+        "url": "/pro-nas/",
+        "content": "Команда викладачів працює в галузі розробки понад десять років і щороку оновлює програму навчання.\n\nНаставники ведуть зворотний зв'язок щотижня, а випускники лишаються в спільноті й після завершення курсу.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas"
+      },
+      {
+        "document_id": "novyny/vidkrytti-kursy",
+        "title": "Набір на весняну групу",
+        "url": "/novyny/vidkrytti-kursy/",
+        "content": "Набір на весняну групу відкрито до п'ятнадцятого квітня, місць обмаль, тож реєструйтеся заздалегідь.\n\nПерше заняття відбудеться в понеділок о сімнадцятій годині, посилання на онлайн-кімнату надійде на пошту.",
+        "source_type": "news",
+        "language": "uk",
+        "category": "novyny"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "next-ssr (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Курси",
+        "url": "ORIGIN/",
+        "content": "Курси Next-школи тривають від шести тижнів і поєднують відеоуроки з практичними проєктами під наглядом наставника.\n\nКожен модуль завершується перевіркою коду, а фінальний проєкт можна показати роботодавцям.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/pro-nas",
+        "title": "Про нас",
+        "url": "ORIGIN/pro-nas/",
+        "content": "Команда викладачів працює в галузі розробки понад десять років і щороку оновлює програму навчання.\n\nНаставники ведуть зворотний зв'язок щотижня, а випускники лишаються в спільноті й після завершення курсу.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas"
+      },
+      {
+        "document_id": "HOST/novyny/vidkrytti-kursy",
+        "title": "Набір на весняну групу",
+        "url": "ORIGIN/novyny/vidkrytti-kursy/",
+        "content": "Набір на весняну групу відкрито до п'ятнадцятого квітня, місць обмаль, тож реєструйтеся заздалегідь.\n\nПерше заняття відбудеться в понеділок о сімнадцятій годині, посилання на онлайн-кімнату надійде на пошту.",
+        "source_type": "news",
+        "language": "uk",
+        "category": "novyny"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "nuxt-shell": {
+    "documents": [],
+    "skipped": [
+      {
+        "source": "ORIGIN/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/about/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/careers/",
+        "reason": "too little content (0 chars)"
+      }
+    ],
+    "warnings": [
+      "crawler: 3 of 3 pages are JavaScript app shells with no server-rendered text (their text is rendered in the browser and is missing from the index)"
+    ],
+    "incomplete": []
+  },
+  "nuxt-shell (absoluteUrls)": {
+    "documents": [],
+    "skipped": [
+      {
+        "source": "ORIGIN/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/about/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/careers/",
+        "reason": "too little content (0 chars)"
+      }
+    ],
+    "warnings": [
+      "crawler: 3 of 3 pages are JavaScript app shells with no server-rendered text (their text is rendered in the browser and is missing from the index)"
+    ],
+    "incomplete": []
+  },
+  "plain-tables": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Welcome",
+        "url": "/",
+        "content": "Applications for the autumn term open on the first of August and close two weeks before classes start.\n\nTo join, Apply online or visit the office on weekdays between nine and five.\n\nHarbor Academy offers evening courses in languages, accounting and digital design for adults who work full time.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "fees",
+        "title": "Fees 2026/2027",
+        "url": "/fees/",
+        "content": "Fees are set once a year by the board and include textbooks for first-year students but not laboratory materials.\n\nTuition fees for 2026/2027\n\nProgramme | Fee per year\nBachelor in Computing | 4200 EUR\nDiploma in Accounting | 3100 EUR\n\nPayment plans are available in ten monthly instalments.",
+        "source_type": "page",
+        "language": "en",
+        "category": "fees"
+      },
+      {
+        "document_id": "news/open-day",
+        "title": "Open day",
+        "url": "/news/open-day/",
+        "content": "The academy opens its doors for a free open day on the twelfth of September, with taster classes every hour.\n\nVisitors can meet tutors in each department and book a place in the autumn evening courses on the day.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "plain-tables (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Welcome",
+        "url": "ORIGIN/",
+        "content": "Applications for the autumn term open on the first of August and close two weeks before classes start.\n\nTo join, Apply online or visit the office on weekdays between nine and five.\n\nHarbor Academy offers evening courses in languages, accounting and digital design for adults who work full time.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/fees",
+        "title": "Fees 2026/2027",
+        "url": "ORIGIN/fees/",
+        "content": "Fees are set once a year by the board and include textbooks for first-year students but not laboratory materials.\n\nTuition fees for 2026/2027\n\nProgramme | Fee per year\nBachelor in Computing | 4200 EUR\nDiploma in Accounting | 3100 EUR\n\nPayment plans are available in ten monthly instalments.",
+        "source_type": "page",
+        "language": "en",
+        "category": "fees"
+      },
+      {
+        "document_id": "HOST/news/open-day",
+        "title": "Open day",
+        "url": "ORIGIN/news/open-day/",
+        "content": "The academy opens its doors for a free open day on the twelfth of September, with taster classes every hour.\n\nVisitors can meet tutors in each department and book a place in the autumn evening courses on the day.",
+        "source_type": "news",
+        "language": "en",
+        "category": "news"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "react-spa": {
+    "documents": [],
+    "skipped": [
+      {
+        "source": "ORIGIN/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/pricing/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/contact/",
+        "reason": "too little content (0 chars)"
+      }
+    ],
+    "warnings": [
+      "crawler: 3 of 3 pages are JavaScript app shells with no server-rendered text (their text is rendered in the browser and is missing from the index)"
+    ],
+    "incomplete": []
+  },
+  "react-spa (absoluteUrls)": {
+    "documents": [],
+    "skipped": [
+      {
+        "source": "ORIGIN/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/pricing/",
+        "reason": "too little content (0 chars)"
+      },
+      {
+        "source": "ORIGIN/contact/",
+        "reason": "too little content (0 chars)"
+      }
+    ],
+    "warnings": [
+      "crawler: 3 of 3 pages are JavaScript app shells with no server-rendered text (their text is rendered in the browser and is missing from the index)"
+    ],
+    "incomplete": []
+  },
+  "tilda": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Головна",
+        "url": "/",
+        "content": "## Студія Лунар\n\nСтудія Лунар створює освітлення для театрів, галерей і магазинів, від першого ескізу до фінальної перевірки сцени.\n\nКожен проєкт починається з безкоштовного огляду приміщення та завершується навчанням персоналу.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "pro-nas",
+        "title": "Про нас",
+        "url": "/pro-nas/",
+        "content": "Студію заснували два інженери у 2009 році, зараз у команді працюють чотирнадцять фахівців у трьох країнах.\n\nМи поєднуємо технічну точність із художнім баченням, тому кожна сцена має власний характер.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas"
+      },
+      {
+        "document_id": "poslugy",
+        "title": "Послуги",
+        "url": "/poslugy/",
+        "content": "Ми проводимо аудит світла, виготовляємо нестандартні світильники та налаштовуємо програми для подій до двох тисяч гостей.\n\nГарантія на всі роботи становить три роки, а сервісний виїзд здійснюється протягом доби.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "poslugy"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "tilda (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Головна",
+        "url": "ORIGIN/",
+        "content": "## Студія Лунар\n\nСтудія Лунар створює освітлення для театрів, галерей і магазинів, від першого ескізу до фінальної перевірки сцени.\n\nКожен проєкт починається з безкоштовного огляду приміщення та завершується навчанням персоналу.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/pro-nas",
+        "title": "Про нас",
+        "url": "ORIGIN/pro-nas/",
+        "content": "Студію заснували два інженери у 2009 році, зараз у команді працюють чотирнадцять фахівців у трьох країнах.\n\nМи поєднуємо технічну точність із художнім баченням, тому кожна сцена має власний характер.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas"
+      },
+      {
+        "document_id": "HOST/poslugy",
+        "title": "Послуги",
+        "url": "ORIGIN/poslugy/",
+        "content": "Ми проводимо аудит світла, виготовляємо нестандартні світильники та налаштовуємо програми для подій до двох тисяч гостей.\n\nГарантія на всі роботи становить три роки, а сервісний виїзд здійснюється протягом доби.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "poslugy"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "umbraco": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Welcome",
+        "url": "/",
+        "content": "## Welcome to the council website\n\nRiverside Council keeps the town's parks, roads and libraries running and publishes all of its decisions online.\n\nPay your council tax, book a sports pitch or report a problem in under five minutes.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "services",
+        "title": "Our services",
+        "url": "/services/",
+        "content": "Residents can report potholes, request a bin collection or apply for a parking permit without visiting the town hall.\n\nMost requests are answered within three working days, and you can track each one with a reference number.",
+        "source_type": "page",
+        "language": "en",
+        "category": "services"
+      },
+      {
+        "document_id": "contact",
+        "title": "Contact us",
+        "url": "/contact/",
+        "content": "Our contact centre answers calls from eight in the morning until six in the evening on every weekday of the year.\n\nEmail enquiries are answered within two working days, and urgent road or flood reports go to the duty officer.",
+        "source_type": "contact",
+        "language": "en",
+        "category": "contact"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "umbraco (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Welcome",
+        "url": "ORIGIN/",
+        "content": "## Welcome to the council website\n\nRiverside Council keeps the town's parks, roads and libraries running and publishes all of its decisions online.\n\nPay your council tax, book a sports pitch or report a problem in under five minutes.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/services",
+        "title": "Our services",
+        "url": "ORIGIN/services/",
+        "content": "Residents can report potholes, request a bin collection or apply for a parking permit without visiting the town hall.\n\nMost requests are answered within three working days, and you can track each one with a reference number.",
+        "source_type": "page",
+        "language": "en",
+        "category": "services"
+      },
+      {
+        "document_id": "HOST/contact",
+        "title": "Contact us",
+        "url": "ORIGIN/contact/",
+        "content": "Our contact centre answers calls from eight in the morning until six in the evening on every weekday of the year.\n\nEmail enquiries are answered within two working days, and urgent road or flood reports go to the duty officer.",
+        "source_type": "contact",
+        "language": "en",
+        "category": "contact"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "wix": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Home",
+        "url": "/",
+        "content": "## Lighting that tells a story\n\nLumen Studio designs lighting for theatres, galleries and shops, from the first sketch to the final focus check.\n\nEvery project starts with a free walkthrough of the space and ends with training for the staff who run it.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "services",
+        "title": "Services",
+        "url": "/services/",
+        "content": "Our team offers lighting audits, custom fixtures and on-site programming for events of up to two thousand guests.\n\nMaintenance contracts include two visits a year, spare parts and a remote check of every dimmer.",
+        "source_type": "page",
+        "language": "en",
+        "category": "services"
+      },
+      {
+        "document_id": "about",
+        "title": "About",
+        "url": "/about/",
+        "content": "Founded by two engineers in 2009, the studio now employs fourteen people and works across three countries.\n\nThe workshop in Lviv builds prototypes, and the design team meets clients every Tuesday morning.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "wix (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Home",
+        "url": "ORIGIN/",
+        "content": "## Lighting that tells a story\n\nLumen Studio designs lighting for theatres, galleries and shops, from the first sketch to the final focus check.\n\nEvery project starts with a free walkthrough of the space and ends with training for the staff who run it.",
+        "source_type": "page",
+        "language": "en",
+        "category": "home"
+      },
+      {
+        "document_id": "HOST/services",
+        "title": "Services",
+        "url": "ORIGIN/services/",
+        "content": "Our team offers lighting audits, custom fixtures and on-site programming for events of up to two thousand guests.\n\nMaintenance contracts include two visits a year, spare parts and a remote check of every dimmer.",
+        "source_type": "page",
+        "language": "en",
+        "category": "services"
+      },
+      {
+        "document_id": "HOST/about",
+        "title": "About",
+        "url": "ORIGIN/about/",
+        "content": "Founded by two engineers in 2009, the studio now employs fourteen people and works across three countries.\n\nThe workshop in Lviv builds prototypes, and the design team meets clients every Tuesday morning.",
+        "source_type": "page",
+        "language": "en",
+        "category": "about"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "wordpress": {
+    "documents": [
+      {
+        "document_id": "home",
+        "title": "Ласкаво просимо",
+        "url": "/",
+        "content": "Ліцей Сонячний готує учнів до зовнішнього незалежного оцінювання та вступу до університетів вже понад двадцять років.\n\nЗаняття ведуться в малих групах, а кожен учень має індивідуальний план розвитку на весь період навчання.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home",
+        "updated_at": "2026-03-10T07:00:00.000Z"
+      },
+      {
+        "document_id": "pro-nas",
+        "title": "Про ліцей",
+        "url": "/pro-nas/",
+        "content": "Заснований у 1998 році, ліцей має сучасні лабораторії фізики, хімії та інформатики для кожного класу.\n\nУ складі педагогічного колективу працюють сорок два вчителі, з них дев'ять мають методичні звання та кваліфікаційні категорії.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas",
+        "updated_at": "2026-02-01T10:00:00.000Z"
+      },
+      {
+        "document_id": "kontakty",
+        "title": "Контакти",
+        "url": "/kontakty/",
+        "content": "Приймальна комісія працює щодня з понеділка по п'ятницю, телефон для довідок 044 555 01 02.\n\nЛисти надсилайте на адресу школа@sonyachny.example, відповідь надійде протягом одного робочого дня.",
+        "source_type": "contact",
+        "language": "uk",
+        "category": "kontakty",
+        "updated_at": "2026-01-15T10:00:00.000Z"
+      },
+      {
+        "document_id": "2026/03/vidkryty-den",
+        "title": "Відкритий день 2026",
+        "url": "/2026/03/vidkryty-den/",
+        "content": "У суботу, 14 березня, ліцей відчинить двері для батьків і майбутніх першокласників з дев'ятої до другої.\n\nПід час заходу діятимуть відкриті уроки, майстер-клас з робототехніки та екскурсія лабораторіями.",
+        "source_type": "news",
+        "language": "uk",
+        "category": "2026",
+        "published_at": "2026-03-10T07:00:00.000Z",
+        "updated_at": "2026-03-10T07:00:00.000Z"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  },
+  "wordpress (absoluteUrls)": {
+    "documents": [
+      {
+        "document_id": "HOST",
+        "title": "Ласкаво просимо",
+        "url": "ORIGIN/",
+        "content": "Ліцей Сонячний готує учнів до зовнішнього незалежного оцінювання та вступу до університетів вже понад двадцять років.\n\nЗаняття ведуться в малих групах, а кожен учень має індивідуальний план розвитку на весь період навчання.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "home",
+        "updated_at": "2026-03-10T07:00:00.000Z"
+      },
+      {
+        "document_id": "HOST/pro-nas",
+        "title": "Про ліцей",
+        "url": "ORIGIN/pro-nas/",
+        "content": "Заснований у 1998 році, ліцей має сучасні лабораторії фізики, хімії та інформатики для кожного класу.\n\nУ складі педагогічного колективу працюють сорок два вчителі, з них дев'ять мають методичні звання та кваліфікаційні категорії.",
+        "source_type": "page",
+        "language": "uk",
+        "category": "pro-nas",
+        "updated_at": "2026-02-01T10:00:00.000Z"
+      },
+      {
+        "document_id": "HOST/kontakty",
+        "title": "Контакти",
+        "url": "ORIGIN/kontakty/",
+        "content": "Приймальна комісія працює щодня з понеділка по п'ятницю, телефон для довідок 044 555 01 02.\n\nЛисти надсилайте на адресу школа@sonyachny.example, відповідь надійде протягом одного робочого дня.",
+        "source_type": "contact",
+        "language": "uk",
+        "category": "kontakty",
+        "updated_at": "2026-01-15T10:00:00.000Z"
+      },
+      {
+        "document_id": "HOST/2026/03/vidkryty-den",
+        "title": "Відкритий день 2026",
+        "url": "ORIGIN/2026/03/vidkryty-den/",
+        "content": "У суботу, 14 березня, ліцей відчинить двері для батьків і майбутніх першокласників з дев'ятої до другої.\n\nПід час заходу діятимуть відкриті уроки, майстер-клас з робототехніки та екскурсія лабораторіями.",
+        "source_type": "news",
+        "language": "uk",
+        "category": "2026",
+        "published_at": "2026-03-10T07:00:00.000Z",
+        "updated_at": "2026-03-10T07:00:00.000Z"
+      }
+    ],
+    "skipped": [],
+    "warnings": [],
+    "incomplete": []
+  }
+}

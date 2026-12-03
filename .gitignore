@@ -1,0 +1,39 @@
+node_modules/
+.cache/
+.env
+dist/
+coverage/
+data/manual/
+docs/server-site.png
+site-mirror/media.chnu.edu.ua/
+
+# Runtime state: admin users, password hashes, plaintext initial password, audit log,
+# manual records and quarantine. Never commit — see docs/SECURITY.md.
+data/
+# Deploy artifacts and site mirrors (large, and may carry site config)
+*.zip
+*.tgz
+.tmp-*
+
+# Claude Code session locks
+.claude/scheduled_tasks.lock
+
+# Private project documents: never push.
+# Specs (ТЗ) in any form, and the published spec page
+ТЗ*.md
+ТЗ*.docx
+Технічне завдання*
+docs/tz/
+# Presentation, speaker texts and slide sources
+presentation/
+# Infrastructure: the GPU node, the team server, benchmark notes from them
+GPU-NODE-FOR-CLAUDE.md
+docs/MODEL-BENCH-GPU.md
+docs/SERVER-HARDWARE.md
+
+# Junk: Node/tsx compile caches, temporary scripts, screenshots
+0.6/
+*.tmp.ts
+screenshot-*.png
+# Internal refactoring log
+docs/UNTANGLE-LOG.md

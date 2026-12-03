@@ -1,0 +1,113 @@
+{
+  "defaultLanguage": "uk",
+  "minContentChars": 40,
+  "sources": [
+    {
+      "type": "html-dir",
+      "enabled": true,
+      "path": "./site-mirror",
+      "baseUrl": "https://ptcsi.chnu.edu.ua"
+    },
+    {
+      "type": "crawler",
+      "enabled": false,
+      "startUrl": "https://ptcsi.chnu.edu.ua/",
+      "useSitemap": true,
+      "maxPages": 500,
+      "delayMs": 300,
+      "userAgent": "Mozilla/5.0 (compatible; SiteAssistantBot/1.0)"
+    },
+    {
+      "type": "crawler",
+      "enabled": true,
+      "startUrl": "https://www.chnu.edu.ua/abituriientu/vstup-na-bakalavrat/vartist-navchannia-bakalavrat/",
+      "useSitemap": false,
+      "maxPages": 1,
+      "absoluteUrls": true
+    },
+    {
+      "type": "crawler",
+      "enabled": true,
+      "startUrls": [
+        "https://radiotech.chnu.edu.ua/educationprograms/",
+        "https://corropt.chnu.edu.ua/studentu/spetsialnostiosvitni-prohramy/",
+        "http://vps.chnu.edu.ua/specialties-educational-programs/",
+        "https://energy.chnu.edu.ua/ctudentu/osvitni-prohramy-ta-robochi-plany/",
+        "https://kkn.chnu.edu.ua/for_student/opp-b/", "https://kkn.chnu.edu.ua/for_student/opp-m/",
+        "https://csn.chnu.edu.ua/about-us/ok-rivni/",
+        "https://mpuik.chnu.edu.ua/osvitnii-protses/osvitno-profesiini-prohramy/opp-kafedry-mpuik/",
+        "https://pzks.chnu.edu.ua/osvitnii-protses/osvitno-profesiini-prohramy/pershyi-bakalavrskyi/", "https://pzks.chnu.edu.ua/osvitnii-protses/osvitni-prohramy/druhyi-mahisterskyi/",
+        "https://itcp.chnu.edu.ua/navchalnyi-protses/osvitni-prohramy-ta-spetsialnosti/",
+        "https://generalp.chnu.edu.ua/studentu/osvitni-prohramy-ta-robochi-plany/",
+        "https://termo.chnu.edu.ua/studentu/osvitni-prohramy/or-bakalavr/", "https://termo.chnu.edu.ua/studentu/osvitni-prohramy/or-mahistr/"
+      ],
+      "useSitemap": false,
+      "maxPages": 1,
+      "absoluteUrls": true,
+      "followLinks": false,
+      "sourceType": "course"
+    },
+    {
+      "type": "files",
+      "enabled": true,
+      "path": "./data/knowledge"
+    }
+  ],
+  "documents": {
+    "followLinks": true,
+    "allowedHosts": ["*.chnu.edu.ua"],
+    "maxFileMb": 25,
+    "maxPages": 150,
+    "maxPagesByUrl": [{ "pattern": "zbirnyk-normatyvnykh-dokumentiv", "maxPages": 400 }],
+    "cacheDir": "./.cache/documents",
+    "cacheMaxAgeHours": 24,
+    "ownSection": "ФІЗИКО-ТЕХНІЧНИХ ТА КОМП.ЮТЕРНИХ НАУК",
+    "ocr": {
+      "enabled": true,
+      "languages": "ukr+eng",
+      "maxPages": 12,
+      "scale": 2,
+      "cacheDir": "./.cache/ocr"
+    }
+  },
+  "html": {
+    "contentSelectors": ["main", "article", "[role=main]", "body"],
+    "titleSelectors": ["h1.page-title", "meta[property='og:title']", "title", "h1"],
+    "titleStripPatterns": ["\\s+-\\s+Навчально-науковий інститут фізико-технічних та комп'ютерних наук$"],
+    "removeSelectors": [
+      "header", "nav", "footer", "aside",
+      "script", "style", "noscript", "template", "svg", "canvas",
+      "iframe", "object", "embed", "form", "button", "input", "select", "textarea",
+      "picture", "img", "video", "audio", "map",
+      "[role=navigation]", "[aria-hidden=true]", "[hidden]",
+      ".breadcrumbs", ".breadcrumb", ".cookie", ".cookies", ".cookie-banner", "#cookie-banner",
+      ".skip-to-main-content-link", ".share", ".social",
+      ".splide", ".flex-home-latest-news-or-events-right", ".flex-news-list-item", ".flex-readon-arrow",
+      "ul.internal-space", "a.lightbox"
+    ],
+    "cardSelectors": [".team-member"]
+  },
+  "exclude": [
+    "^/poshuk/",
+    "/page-\\d+/$",
+    "^/novyny/$",
+    "^/novyny/[^/]+/$",
+    "^/polityka-konfidentsiinosti/"
+  ],
+  "sourceTypes": [
+    { "pattern": "^/pro-instytut/(administratsiia|vchena-rada-instytutu|metodychna-rada-instytutu|etychna-komisiia|profspilkova-orhanizatsiia-nn-iftkn/sklad-profbiuro-nniftkn)/|^/studentu/(studentska-profspilka|studentskyi-parlament|ctudentska-rada)/", "type": "teacher" },
+    { "pattern": "/[^/]*(polozhennia|poriadok|pravyla|kodeks|nakaz|instruktsiia|statut|rekomendatsii)[^/]*\\.pdf$", "type": "rules" },
+    { "pattern": "vartist|oplata|tsiny|/bak_|/mag_", "type": "price" },
+    { "pattern": "^/novyny/", "type": "news" },
+    { "pattern": "/kontakty/", "type": "contact" },
+    { "pattern": "^/abituriientu/vartist-navchannia/|^/studentu/oplata-", "type": "price" },
+    { "pattern": "^/abituriientu/spetsialnosti-ta-osvitni-prohramy-", "type": "course" },
+    { "pattern": "^/abituriientu/umovy-vstupu/|^/studentu/normatyvni-dokumenty/|/akademichna-dobrochesnist/|/etychna-komisiia/|^/polityka-konfidentsiinosti/", "type": "rules" },
+    { "pattern": "^/istoriia-ta-knyha-pamiati/", "type": "article" }
+  ],
+  "hubPages": ["^/abituriientu/spysky-studentiv-poselenykh-u-hurtozhytky/"],
+  "sectionTypes": [
+    { "pattern": "^порядк\\S* денн", "type": "page" }
+  ],
+  "defaultSourceType": "page"
+}

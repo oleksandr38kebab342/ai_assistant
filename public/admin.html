@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Адмін-панель</title>
+<script>
+  // Applied before the first paint, so a saved theme does not flash the other one.
+  try { var t = localStorage.getItem('admin-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<style>
+  /* ---------- Tokens: light by default, dark from the system or the switch ---------- */
+  :root{
+    --bg:#f5f6f8;--surface:#ffffff;--surface-2:#f0f2f5;--line:#dde1e7;--line-strong:#c4cad3;
+    --ink:#171a1f;--ink-2:#3d4551;--muted:#5a6372;
+    --accent:#2f56c8;--accent-hover:#2547ab;--accent-soft:#e8eefc;--on-accent:#ffffff;
+    --ok:#136c3f;--ok-soft:#e3f4ea;--warn:#8a5300;--warn-soft:#fdf1dc;--bad:#b3261e;--bad-soft:#fce8e6;
+    --focus:#2f56c8;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+    --shadow-lg:0 12px 32px rgba(16,24,40,.18);
+    --radius:12px;--radius-sm:8px;--side:248px;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1115;--surface:#171a20;--surface-2:#1e222a;--line:#2b313b;--line-strong:#3a414d;
+      --ink:#e8ebf0;--ink-2:#c3c9d3;--muted:#9aa3b1;
+      --accent:#8aa8ff;--accent-hover:#a5bcff;--accent-soft:#1f2a45;--on-accent:#0c1224;
+      --ok:#6fd49a;--ok-soft:#15301f;--warn:#f1c36b;--warn-soft:#33270f;--bad:#ff8f86;--bad-soft:#3a1715;
+      --focus:#8aa8ff;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 32px rgba(0,0,0,.55);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1115;--surface:#171a20;--surface-2:#1e222a;--line:#2b313b;--line-strong:#3a414d;
+    --ink:#e8ebf0;--ink-2:#c3c9d3;--muted:#9aa3b1;
+    --accent:#8aa8ff;--accent-hover:#a5bcff;--accent-soft:#1f2a45;--on-accent:#0c1224;
+    --ok:#6fd49a;--ok-soft:#15301f;--warn:#f1c36b;--warn-soft:#33270f;--bad:#ff8f86;--bad-soft:#3a1715;
+    --focus:#8aa8ff;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 32px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+
+  /* ---------- Base ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);min-height:100vh}
+  [hidden]{display:none!important}
+  a{color:var(--accent)}
+  h1,h2,h3{line-height:1.25;margin:0}
+  p{margin:0}
+  code{font:.9em var(--mono);background:var(--surface-2);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none}
+  .skip:focus{top:8px}
+  svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- Controls ---------- */
+  label,.label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 6px}
+  .field{margin:0 0 14px;min-width:0}
+  .field .help{font-size:12.5px;color:var(--muted);margin-top:4px}
+  input[type=text],input[type=email],input[type=url],input[type=password],input[type=search],input[type=date],textarea,select{
+    width:100%;max-width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:9px 11px;min-height:40px}
+  textarea{resize:vertical;line-height:1.45}
+  input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:0;border-color:var(--focus)}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+  fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+  legend{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 6px;padding:0}
+  input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent)}
+  .check{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:var(--ink);margin:0;cursor:pointer;min-width:0}
+  .check:has(input:disabled){cursor:not-allowed;opacity:.7}
+  .kinds{display:grid;gap:8px}
+  .steps{margin:0 0 12px;padding-left:20px;color:var(--ink-2);display:grid;gap:6px}
+  .steps code{overflow-wrap:anywhere}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1.2 var(--sans);min-height:40px;padding:9px 16px;
+    border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;max-width:100%}
+  .btn:hover{background:var(--surface-2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  .btn.danger{color:var(--bad);border-color:var(--line-strong)}
+  .btn.danger:hover{background:var(--bad-soft);border-color:var(--bad)}
+  .btn.ghost{border-color:transparent;background:transparent}
+  .btn.ghost:hover{background:var(--surface-2)}
+  .btn.small{min-height:34px;padding:6px 12px;font-size:13px}
+  .btn.icon{padding:8px;min-width:40px}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.is-busy{position:relative;color:transparent!important}
+  .btn.is-busy::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-color:var(--ink-2);border-right-color:transparent;animation:spin .7s linear infinite}
+  .btn.primary.is-busy::after{border-color:var(--on-accent);border-right-color:transparent}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+  /* ---------- Login ---------- */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+  .login{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 24px}
+  .login .brand-mark{margin:0 auto 14px;width:48px;height:48px;font-size:17px}
+  .login h1{font-size:20px;text-align:center}
+  .login .sub{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 20px}
+  .login .btn{width:100%;margin-top:4px}
+  .form-error{color:var(--bad);font-size:13.5px;font-weight:600;margin-top:12px;min-height:1em}
+
+  /* ---------- Shell: sidebar + main ---------- */
+  .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+  .sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;min-width:0}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;overflow:hidden;letter-spacing:.02em}
+  .brand-mark img{width:100%;height:100%;object-fit:contain;background:#fff}
+  .brand-text{min-width:0}
+  .brand-name{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand-sub{font-size:12.5px;color:var(--muted)}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .nav-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-sm);color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14.5px;min-height:40px}
+  .nav-link:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-link[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+  .nav-link .label-text{flex:1;min-width:0}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+  .badge.hot{background:var(--accent);color:var(--on-accent)}
+  .side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .side-foot .btn{justify-content:flex-start;width:100%}
+  .who{font-size:12.5px;color:var(--muted);padding:2px 10px 6px;overflow-wrap:anywhere}
+
+  .topbar{display:none}
+  .backdrop{display:none}
+  main{min-width:0;padding:28px clamp(16px,3vw,36px) 64px}
+  .view{max-width:1040px;margin:0 auto}
+  .view-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .view-head h1{font-size:24px;font-weight:700}
+  .view-head h1:focus{outline:none}
+  .view-head .lead{color:var(--muted);font-size:14.5px;margin-top:4px;max-width:62ch}
+  .readonly-note{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);border-radius:var(--radius-sm);padding:10px 14px;font-weight:600;font-size:14px;margin-bottom:18px}
+
+  /* ---------- Cards and lists ---------- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px;min-width:0}
+  .panel > h2{font-size:16px;font-weight:700;margin-bottom:4px}
+  .panel > .hint{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .list-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .list-tools h2{font-size:16px;font-weight:700}
+  .search{position:relative;flex:1 1 240px;max-width:360px;min-width:0}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .search input{padding-left:34px}
+  .items{list-style:none;margin:0;padding:0}
+  .item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);min-width:0}
+  .item:first-child{border-top:0}
+  .item-main{flex:1;min-width:0}
+  .item-title{font-weight:600;overflow-wrap:anywhere}
+  .item-meta{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+  .item-meta a{overflow-wrap:anywhere}
+  .item-side{flex:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .item.stack{display:block}
+  .item.stack .item-body{margin-top:10px;display:grid;gap:10px}
+  .note{font-size:13px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--radius-sm);padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .note b{color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);margin-right:6px}
+  .tag.bad{background:var(--bad-soft);color:var(--bad)}
+  .empty{text-align:center;color:var(--muted);padding:28px 12px}
+  .empty svg{width:28px;height:28px;margin-bottom:6px;color:var(--line-strong)}
+  .empty b{display:block;color:var(--ink-2);font-weight:600;margin-bottom:2px}
+  .loading{color:var(--muted);padding:18px 0;font-size:14px}
+
+  /* ---------- Overview ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:20px}
+  .stat{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0}
+  .stat:hover{border-color:var(--accent)}
+  .stat .n{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat .t{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;min-width:0}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .card-head h2{font-size:14px;font-weight:700;color:var(--ink-2);text-transform:none;display:flex;gap:8px;align-items:center}
+  dl.kv{margin:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 14px;font-size:14px}
+  dl.kv dt{color:var(--muted)}
+  dl.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+  .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .pill.bad{background:var(--bad-soft);color:var(--bad)}
+  .card details{margin-top:10px;font-size:13px;color:var(--ink-2)}
+  .card details summary{cursor:pointer;font-weight:600}
+  .card details ul{margin:6px 0 0;padding-left:18px}
+  .updated{font-size:13px;color:var(--muted)}
+  .chain{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px}
+  .chain > li{border-top:1px solid var(--line);padding-top:12px;min-width:0}
+  .chain > li:first-child{border-top:0;padding-top:0}
+  .chain-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .chain-name{font-weight:600;overflow-wrap:anywhere}
+  .chain .note{margin-top:8px}
+
+  /* ---------- Dropzone ---------- */
+  .dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:26px 16px;border:2px dashed var(--line-strong);
+    border-radius:var(--radius);background:var(--surface-2);cursor:pointer;text-align:center;margin:0 0 14px;color:var(--ink-2);font-weight:400}
+  .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+  .dropzone:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+  .dropzone.has-file{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+  .dropzone svg.i{width:28px;height:28px;color:var(--accent)}
+  .drop-title{font-weight:600;color:var(--ink);overflow-wrap:anywhere;max-width:100%}
+  .drop-hint{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- Toasts and dialog ---------- */
+  .toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 32px));pointer-events:none}
+  .toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--ok);
+    border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);padding:10px 10px 10px 14px;font-size:14px;animation:toast-in .18s ease-out}
+  .toast.err{border-left-color:var(--bad)}
+  .toast p{flex:1;min-width:0;overflow-wrap:anywhere;padding-top:3px}
+  .toast .btn{min-height:28px;padding:2px 8px}
+  @keyframes toast-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  dialog{border:0;padding:0;border-radius:var(--radius);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);width:min(420px,calc(100vw - 32px))}
+  dialog::backdrop{background:rgba(10,14,22,.5)}
+  .dialog-body{padding:22px}
+  .dialog-body h2{font-size:17px;margin-bottom:8px}
+  .dialog-body p{color:var(--ink-2);overflow-wrap:anywhere;margin-bottom:18px}
+  .dialog-body .actions{justify-content:flex-end}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---------- Narrow screens: top bar + drawer ---------- */
+  @media (max-width: 899px){
+    .shell{display:block}
+    .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:10px;background:var(--surface);border-bottom:1px solid var(--line);
+      padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+    .topbar .brand{padding:0;flex:1}
+    .topbar .brand-mark{width:32px;height:32px;font-size:13px}
+    .sidebar{position:fixed;z-index:50;left:0;top:0;bottom:0;height:auto;width:min(300px,86vw);transform:translateX(-100%);visibility:hidden;
+      transition:transform .2s ease,visibility 0s linear .2s;box-shadow:var(--shadow-lg)}
+    .shell.nav-open .sidebar{transform:none;visibility:visible;transition:transform .2s ease}
+    .shell.nav-open .backdrop{display:block;position:fixed;inset:0;z-index:40;background:rgba(10,14,22,.45)}
+    .sidebar .brand{display:none}
+    main{padding:20px 16px 56px}
+    .view-head h1{font-size:21px}
+    .panel{padding:16px}
+    .item{flex-wrap:wrap}
+    .item-side{width:100%;justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-answer" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 17v3h16v-3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8"/><path d="M4 13v6h16v-6h-5l-1 2h-4l-1-2z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+</svg>
+
+<!-- ================= Sign-in ================= -->
+<div class="login-wrap" id="login-view" hidden>
+  <form class="login" id="login-form" novalidate>
+    <div class="brand-mark" data-brand-mark aria-hidden="true">A</div>
+    <h1>Адмін-панель</h1>
+    <p class="sub" id="login-hint"><span data-site-name>База знань асистента</span>: увійдіть, щоб керувати відповідями й документами.</p>
+    <div class="field">
+      <label for="a-email">Email</label>
+      <input type="email" id="a-email" placeholder="admin@example.com" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="a-pass">Пароль</label>
+      <input type="password" id="a-pass" autocomplete="current-password" required>
+    </div>
+    <button class="btn primary" id="login-btn" type="submit">Увійти</button>
+    <p class="form-error" id="login-msg" role="alert"></p>
+  </form>
+</div>
+
+<!-- ================= Panel ================= -->
+<div class="shell" id="app-view" hidden>
+  <header class="topbar">
+    <button class="btn ghost icon" id="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">Меню</span>
+    </button>
+    <div class="brand">
+      <div class="brand-mark" data-brand-mark aria-hidden="true">A</div>
+      <div class="brand-text"><div class="brand-name" data-site-name>База знань</div></div>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Розділи адмін-панелі">
+    <div class="brand">
+      <div class="brand-mark" data-brand-mark aria-hidden="true">A</div>
+      <div class="brand-text">
+        <div class="brand-name" data-site-name>База знань</div>
+        <div class="brand-sub">Адмін-панель</div>
+      </div>
+    </div>
+    <nav aria-label="Основне меню">
+      <ul>
+        <li><a class="nav-link" href="#overview" data-view="overview"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="label-text">Огляд</span></a></li>
+        <li><a class="nav-link" href="#questions" data-view="questions"><svg class="i" aria-hidden="true"><use href="#i-question"/></svg><span class="label-text">Питання без відповіді</span><span class="badge" data-count="questions"><span class="sr-only">кількість: </span><span class="v">0</span></span></a></li>
+        <li><a class="nav-link" href="#answers" data-view="answers"><svg class="i" aria-hidden="true"><use href="#i-answer"/></svg><span class="label-text">Відповіді</span></a></li>
+        <li><a class="nav-link" href="#links" data-view="links"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="label-text">Посилання</span></a></li>
+        <li><a class="nav-link" href="#files" data-view="files"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span class="label-text">Файли</span></a></li>
+        <li><a class="nav-link" href="#quarantine" data-view="quarantine"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span class="label-text">Карантин</span><span class="badge" data-count="quarantine"><span class="sr-only">кількість: </span><span class="v">0</span></span></a></li>
+        <li><a class="nav-link" href="#alerts" data-view="alerts"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="label-text">Сповіщення</span></a></li>
+        <li><a class="nav-link" href="#settings" data-view="settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg><span class="label-text">Налаштування</span></a></li>
+      </ul>
+    </nav>
+    <div class="side-foot">
+      <div class="who" id="who"></div>
+      <a class="btn ghost" href="asystent" target="_blank" rel="noopener" id="assistant-link" hidden><svg class="i" aria-hidden="true"><use href="#i-external"/></svg>Асистент ↗<span class="sr-only"> (нова вкладка)</span></a>
+      <button class="btn ghost" type="button" id="theme-toggle"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg><span id="theme-label">Тема: як у системі</span></button>
+      <button class="btn ghost" type="button" id="logout"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg>Вийти</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="readonly-note" id="readonly-note" hidden role="note">
+      <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+      <span>Режим перегляду: ваша роль дозволяє лише читати. Кнопки змін вимкнені.</span>
+    </div>
+
+    <!-- Overview -->
+    <section class="view" id="view-overview" data-title="Огляд" aria-labelledby="h-overview" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-overview" tabindex="-1">Огляд</h1>
+          <p class="lead">Стан бази знань, моделі та черг, які чекають на вашу увагу.</p>
+        </div>
+        <div class="actions">
+          <span class="updated" id="ov-updated" aria-live="polite"></span>
+          <button class="btn small" type="button" id="ov-refresh"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Оновити</button>
+        </div>
+      </div>
+      <div class="stats" id="ov-counts" aria-label="Лічильники">
+        <a class="stat" href="#questions"><div class="n" data-ov-count="questions">—</div><div class="t">Питань без відповіді</div></a>
+        <a class="stat" href="#quarantine"><div class="n" data-ov-count="quarantine">—</div><div class="t">У карантині</div></a>
+        <a class="stat" href="#answers"><div class="n" data-ov-count="records">—</div><div class="t">Відповідей</div></a>
+        <a class="stat" href="#links"><div class="n" data-ov-count="links">—</div><div class="t">Посилань</div></a>
+        <a class="stat" href="#files"><div class="n" data-ov-count="uploads">—</div><div class="t">Файлів</div></a>
+      </div>
+      <div class="cards" id="ov-cards">
+        <article class="card" aria-labelledby="ov-site-h">
+          <div class="card-head"><h2 id="ov-site-h">Сайт</h2></div>
+          <dl class="kv"><dt>Назва</dt><dd id="ov-site-name">—</dd><dt>Мова</dt><dd id="ov-site-locale">—</dd></dl>
+        </article>
+        <article class="card" aria-labelledby="ov-index-h">
+          <div class="card-head"><h2 id="ov-index-h">Індекс</h2></div>
+          <dl class="kv"><dt>Документів</dt><dd id="ov-docs">—</dd><dt>Фрагментів</dt><dd id="ov-chunks">—</dd><dt>Колекція</dt><dd id="ov-collection">—</dd></dl>
+        </article>
+        <article class="card" aria-labelledby="ov-contract-h">
+          <div class="card-head"><h2 id="ov-contract-h">Контракт індексу</h2><span class="pill" id="ov-contract-pill">—</span></div>
+          <dl class="kv"><dt>Версія</dt><dd id="ov-contract-version">—</dd><dt>Без позначки</dt><dd id="ov-contract-unstamped">—</dd><dt>Інша збірка</dt><dd id="ov-contract-other">—</dd></dl>
+          <details id="ov-contract-details" hidden><summary>Що не так</summary><ul id="ov-contract-warnings"></ul></details>
+        </article>
+        <article class="card" aria-labelledby="ov-llm-h">
+          <div class="card-head"><h2 id="ov-llm-h">Модель LLM</h2><span class="pill" id="ov-llm-pill">—</span></div>
+          <dl class="kv"><dt>Модель</dt><dd id="ov-llm-model">—</dd><dt>Генерує зараз</dt><dd id="ov-llm-active">—</dd><dt>У черзі</dt><dd id="ov-llm-waiting">—</dd></dl>
+        </article>
+        <article class="card" id="ov-chain" aria-labelledby="ov-chain-h" hidden>
+          <div class="card-head"><h2 id="ov-chain-h">Моделі</h2></div>
+          <ul class="chain" id="ov-chain-list"></ul>
+          <dl class="kv"><dt>Останню відповідь дала</dt><dd id="ov-chain-last">—</dd></dl>
+        </article>
+        <article class="card" aria-labelledby="ov-webhook-h">
+          <div class="card-head"><h2 id="ov-webhook-h">Оновлення за webhook</h2><span class="pill" id="ov-webhook-pill">—</span></div>
+          <dl class="kv"><dt>Останній запуск</dt><dd id="ov-webhook-last">—</dd><dt>Підсумок</dt><dd id="ov-webhook-summary">—</dd></dl>
+        </article>
+        <article class="card" aria-labelledby="ov-setup-h">
+          <div class="card-head"><h2 id="ov-setup-h">Майстер налаштування</h2><span class="pill" id="ov-setup-pill">—</span></div>
+          <dl class="kv"><dt>Закрито</dt><dd id="ov-setup-at">—</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- Unanswered questions -->
+    <section class="view" id="view-questions" data-title="Питання без відповіді" aria-labelledby="h-questions" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-questions" tabindex="-1">Питання без відповіді</h1>
+          <p class="lead">Питання, на які асистент не знайшов відповіді. Схожі питання згруповані: одна відповідь закриє всю групу.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="list-tools">
+          <h2 id="q-list-h">Нові питання</h2>
+          <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="q-search">Пошук серед питань</label><input type="search" id="q-search" placeholder="Пошук" data-filter="q-list"></div>
+        </div>
+        <ul class="items" id="q-list" aria-labelledby="q-list-h"></ul>
+      </div>
+    </section>
+
+    <!-- Manual answers -->
+    <section class="view" id="view-answers" data-title="Відповіді" aria-labelledby="h-answers" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-answers" tabindex="-1">Відповіді</h1>
+          <p class="lead">Готові відповіді «питання → відповідь». Асистент покаже відповідь, коли спитають одне з наведених формулювань.</p>
+        </div>
+      </div>
+      <form class="panel" id="r-form" novalidate aria-labelledby="r-form-h">
+        <h2 id="r-form-h">Нова відповідь</h2>
+        <p class="hint">Дані одразу стають доступні в чаті.</p>
+        <div class="field"><label for="r-title">Коротка назва</label><input type="text" id="r-title" placeholder="Напр.: Години роботи" required></div>
+        <div class="field"><label for="r-q">Варіанти питання (по одному в рядку)</label><textarea id="r-q" rows="3" placeholder="коли ви працюєте&#10;які у вас години роботи" required></textarea></div>
+        <div class="field"><label for="r-a">Відповідь</label><textarea id="r-a" rows="4" placeholder="Ми працюємо з понеділка по п'ятницю…" required></textarea></div>
+        <div class="grid-2">
+          <div class="field"><label for="r-src">Підпис джерела (необов'язково)</label><input type="text" id="r-src" placeholder="Напр.: Сторінка «Контакти»"></div>
+          <div class="field"><label for="r-until">Актуально до (необов'язково)</label><input type="date" id="r-until" placeholder="2027-01-31"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="r-save" type="submit" data-write>Додати відповідь</button></div>
+      </form>
+      <div class="panel">
+        <div class="list-tools">
+          <h2 id="r-list-h">Збережені відповіді</h2>
+          <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="r-search">Пошук серед відповідей</label><input type="search" id="r-search" placeholder="Пошук" data-filter="r-list"></div>
+        </div>
+        <ul class="items" id="r-list" aria-labelledby="r-list-h"></ul>
+      </div>
+    </section>
+
+    <!-- External links -->
+    <section class="view" id="view-links" data-title="Посилання" aria-labelledby="h-links" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-links" tabindex="-1">Посилання</h1>
+          <p class="lead">Важливі зовнішні сторінки: система витягне їхній текст і проіндексує.</p>
+        </div>
+      </div>
+      <form class="panel" id="l-form" novalidate aria-labelledby="l-form-h">
+        <h2 id="l-form-h">Додати за посиланням</h2>
+        <p class="hint">Для сторінок, де вміст будується скриптом (без тексту в HTML), краще внести дані як відповідь у розділі «Відповіді».</p>
+        <div class="field"><label for="l-url">Посилання</label><input type="url" id="l-url" placeholder="https://…" inputmode="url" required></div>
+        <div class="actions"><button class="btn primary" id="l-save" type="submit" data-write>Завантажити й проіндексувати</button></div>
+      </form>
+      <div class="panel">
+        <div class="list-tools">
+          <h2 id="l-list-h">Додані сторінки</h2>
+          <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="l-search">Пошук серед посилань</label><input type="search" id="l-search" placeholder="Пошук" data-filter="l-list"></div>
+        </div>
+        <ul class="items" id="l-list" aria-labelledby="l-list-h"></ul>
+      </div>
+    </section>
+
+    <!-- Files -->
+    <section class="view" id="view-files" data-title="Файли" aria-labelledby="h-files" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-files" tabindex="-1">Файли</h1>
+          <p class="lead">PDF, Word (.docx), TXT або Markdown. Система витягне текст і проіндексує його.</p>
+        </div>
+      </div>
+      <form class="panel" id="f-form" novalidate aria-labelledby="f-form-h">
+        <h2 id="f-form-h">Завантажити файл</h2>
+        <label class="dropzone" id="f-drop" for="f-input">
+          <input class="sr-only" type="file" id="f-input" accept=".pdf,.docx,.txt,.md,.markdown" data-write aria-describedby="f-hint">
+          <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
+          <span class="drop-title" id="f-name">Оберіть файл або перетягніть сюди</span>
+          <span class="drop-hint" id="f-hint">PDF, DOCX, TXT, MD · до 25 МБ</span>
+        </label>
+        <div class="actions"><button class="btn primary" id="f-save" type="submit" data-write>Завантажити й проіндексувати</button></div>
+      </form>
+      <div class="panel">
+        <div class="list-tools">
+          <h2 id="f-list-h">Завантажені файли</h2>
+          <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="f-search">Пошук серед файлів</label><input type="search" id="f-search" placeholder="Пошук" data-filter="f-list"></div>
+        </div>
+        <ul class="items" id="f-list" aria-labelledby="f-list-h"></ul>
+      </div>
+    </section>
+
+    <!-- Quarantine -->
+    <section class="view" id="view-quarantine" data-title="Карантин" aria-labelledby="h-quarantine" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-quarantine" tabindex="-1">Карантин</h1>
+          <p class="lead">Документи, які сканер безпеки зупинив перед індексацією. Перегляньте причину: схвалення проіндексує документ, видалення відхилить його.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="list-tools">
+          <h2 id="qd-list-h">Зупинені документи</h2>
+          <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="qd-search">Пошук у карантині</label><input type="search" id="qd-search" placeholder="Пошук" data-filter="qd-list"></div>
+        </div>
+        <ul class="items" id="qd-list" aria-labelledby="qd-list-h"></ul>
+      </div>
+    </section>
+
+    <!-- Alerts (Telegram) -->
+    <section class="view" id="view-alerts" data-title="Сповіщення" aria-labelledby="h-alerts" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-alerts" tabindex="-1">Сповіщення</h1>
+          <p class="lead">Повідомлення надходять у Telegram: коли локальна модель не відповідає, коли не відповідає резервна і коли з’являється нове питання без відповіді.</p>
+        </div>
+      </div>
+      <div class="panel" aria-labelledby="al-intro-h">
+        <h2 id="al-intro-h">Як підключити Telegram</h2>
+        <ol class="steps">
+          <li>Створіть бота в Telegram через @BotFather (команда <code>/newbot</code>) і скопіюйте токен.</li>
+          <li>Напишіть цьому боту будь-яке повідомлення. Для групи додайте бота до групи й напишіть там.</li>
+          <li>Відкрийте в браузері адресу <code>https://api.telegram.org/bot&lt;токен&gt;/getUpdates</code>. У відповіді знайдіть <code>"chat":{"id":…}</code>: це і є chat id.</li>
+          <li>Додайте призначення нижче й натисніть «Тест».</li>
+        </ol>
+        <p class="hint">Адреса з токеном працює як пароль: не надсилайте її нікому. Токен зберігається на сервері й не показується повністю.</p>
+      </div>
+      <form class="panel" id="al-form" novalidate aria-labelledby="al-form-h">
+        <h2 id="al-form-h">Нове призначення</h2>
+        <p class="hint" id="al-form-hint">Бот надсилатиме обрані сповіщення в один чат Telegram.</p>
+        <div class="grid-2">
+          <div class="field"><label for="al-name">Назва</label><input type="text" id="al-name" maxlength="60" placeholder="Напр.: Олександр" autocomplete="off" data-write></div>
+          <div class="field"><label for="al-chat">Chat id</label><input type="text" id="al-chat" placeholder="123456789 або @назва_каналу" autocomplete="off" spellcheck="false" inputmode="text" data-write aria-describedby="al-chat-help"><div class="help" id="al-chat-help">Число (для групи — з мінусом) або @назва каналу.</div></div>
+        </div>
+        <div class="field"><label for="al-token">Токен бота</label><input type="password" id="al-token" placeholder="123456:ABC-…" autocomplete="new-password" spellcheck="false" data-write aria-describedby="al-token-help"><div class="help" id="al-token-help">Від @BotFather. Після збереження поле очищується, і токен більше не показується.</div></div>
+        <fieldset>
+          <legend>Сповіщення, які надсилати</legend>
+          <div class="kinds" id="al-kinds"></div>
+        </fieldset>
+        <label class="check" style="margin-bottom:14px"><input type="checkbox" id="al-enabled" data-write> Увімкнено</label>
+        <div class="actions">
+          <button class="btn primary" id="al-save" type="submit" data-write>Додати</button>
+          <button class="btn" id="al-cancel" type="button" hidden>Скасувати</button>
+        </div>
+      </form>
+      <div class="panel">
+        <div class="list-tools">
+          <h2 id="al-list-h">Куди надсилати</h2>
+          <span class="updated" id="al-count" aria-live="polite"></span>
+        </div>
+        <ul class="items" id="al-list" aria-labelledby="al-list-h"></ul>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings" data-title="Налаштування" aria-labelledby="h-settings" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-settings" tabindex="-1">Налаштування</h1>
+          <p class="lead">Ваш обліковий запис і вигляд панелі.</p>
+        </div>
+      </div>
+      <form class="panel" id="p-form" novalidate aria-labelledby="p-form-h">
+        <h2 id="p-form-h">Пароль адміністратора</h2>
+        <p class="hint">Змініть згенерований пароль на власний. Мінімум 10 символів.</p>
+        <input type="text" id="p-user" autocomplete="username" hidden>
+        <div class="grid-2">
+          <div class="field"><label for="p-current">Поточний пароль</label><input type="password" id="p-current" autocomplete="current-password"></div>
+          <div class="field"><label for="p-new">Новий пароль</label><input type="password" id="p-new" autocomplete="new-password" minlength="10" aria-describedby="p-new-help"><div class="help" id="p-new-help">Щонайменше 10 символів.</div></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="p-save" type="submit">Змінити пароль</button></div>
+      </form>
+      <div class="panel" aria-labelledby="t-h">
+        <h2 id="t-h">Тема оформлення</h2>
+        <p class="hint">Вибір зберігається в цьому браузері.</p>
+        <div class="field" style="max-width:280px"><label for="t-select">Тема</label>
+          <select id="t-select"><option value="auto">Як у системі</option><option value="light">Світла</option><option value="dark">Темна</option></select>
+        </div>
+      </div>
+      <div class="panel" aria-labelledby="s-h">
+        <h2 id="s-h">Сеанс</h2>
+        <p class="hint" id="s-who">—</p>
+        <div class="actions"><button class="btn danger" type="button" id="logout-2"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg>Вийти</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></div>
+<div class="sr-only" id="alerts" role="alert" aria-atomic="true"></div>
+
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <form method="dialog" class="dialog-body">
+    <h2 id="confirm-title">Підтвердіть дію</h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button class="btn" value="cancel" type="submit" id="confirm-cancel">Скасувати</button>
+      <button class="btn primary" value="ok" type="submit" id="confirm-ok">Видалити</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  // The API lives next to this page, under the same base path a reverse proxy may add.
+  var API = location.pathname.replace(/\/admin\/?$/, '');
+  var MAX_UPLOAD_MB = 25;
+  var VIEWS = ['overview', 'questions', 'answers', 'links', 'files', 'quarantine', 'alerts', 'settings'];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { user: null, readOnly: false, siteName: '', signedIn: false };
+
+  // ---------- small helpers ----------
+  function api(path, opts) {
+    opts = opts || {};
+    var init = { method: opts.method || 'GET', credentials: 'same-origin', headers: {} };
+    if (opts.json !== undefined) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(opts.json); }
+    if (opts.form) init.body = opts.form;
+    return fetch(API + path, init).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) {
+        // A session that ended while the page was open: back to sign-in, once.
+        if (r.status === 401 && !opts.allow401 && state.signedIn) { toast('Сеанс завершено. Увійдіть знову.', false); showLogin(); }
+        return { status: r.status, body: b || {} };
+      });
+    });
+  }
+  function h(tag, props, children) {
+    var node = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === 'text') node.textContent = props[k];
+      else if (k === 'class') node.className = props[k];
+      else if (k.slice(0, 2) === 'on') node.addEventListener(k.slice(2), props[k]);
+      else if (props[k] === true) node.setAttribute(k, '');
+      else if (props[k] !== false && props[k] != null) node.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) { if (c != null) node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return node;
+  }
+  function icon(name) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'i'); svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#i-' + name); svg.appendChild(use);
+    return svg;
+  }
+  function when(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? String(iso) : d.toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+  function num(v) { return typeof v === 'number' ? v.toLocaleString('uk-UA') : '—'; }
+  function text(id, value) { $(id).textContent = value == null || value === '' ? '—' : String(value); }
+  function failMessage(r, fallback) { return (r && r.body && r.body.message) || fallback || 'Помилка.'; }
+
+  // ---------- toasts ----------
+  function toast(message, ok) {
+    var box = h('div', { class: 'toast' + (ok ? '' : ' err') }, [h('p', { text: message })]);
+    var close = h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Закрити повідомлення' }, [icon('close')]);
+    close.addEventListener('click', function () { box.remove(); });
+    box.appendChild(close);
+    $('toasts').appendChild(box);
+    // Read once by a screen reader: errors through the alert region, success through the polite one.
+    var region = $(ok ? 'announce' : 'alerts'); region.textContent = ''; setTimeout(function () { region.textContent = message; }, 30);
+    // The toast stays while the pointer or focus is on it, so it can be read to the end.
+    var timer, ms = ok ? 4500 : 9000;
+    var arm = function () { clearTimeout(timer); timer = setTimeout(function () { box.remove(); }, ms); };
+    var hold = function () { clearTimeout(timer); };
+    box.addEventListener('mouseenter', hold); box.addEventListener('focusin', hold);
+    box.addEventListener('mouseleave', arm); box.addEventListener('focusout', arm);
+    arm();
+  }
+  var offline = function () { toast('Сервер недоступний.', false); };
+
+  // ---------- busy buttons ----------
+  function busy(btn, on) {
+    btn.disabled = on || (state.readOnly && btn.hasAttribute('data-write'));
+    btn.classList.toggle('is-busy', on);
+    if (on) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
+  }
+
+  // ---------- confirmation ----------
+  var confirmDialog = $('confirm');
+  function confirmAction(message, okLabel, onOk) {
+    $('confirm-text').textContent = message;
+    $('confirm-ok').textContent = okLabel || 'Видалити';
+    if (typeof confirmDialog.showModal !== 'function') { if (window.confirm(message)) onOk(); return; }
+    confirmDialog.returnValue = '';
+    confirmDialog.onclose = function () { if (confirmDialog.returnValue === 'ok') onOk(); };
+    confirmDialog.showModal();
+    $('confirm-cancel').focus();
+  }
+  confirmDialog.addEventListener('click', function (e) { if (e.target === confirmDialog) confirmDialog.close('cancel'); });
+
+  // ---------- theme ----------
+  var THEME_KEY = 'admin-theme';
+  var THEME_LABEL = { auto: 'Тема: як у системі', light: 'Тема: світла', dark: 'Тема: темна' };
+  function storedTheme() { try { var t = localStorage.getItem(THEME_KEY); return t === 'light' || t === 'dark' ? t : 'auto'; } catch (e) { return 'auto'; } }
+  function applyTheme(t) {
+    if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    try { if (t === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    $('theme-label').textContent = THEME_LABEL[t];
+    $('t-select').value = t;
+  }
+  $('theme-toggle').addEventListener('click', function () {
+    var order = ['auto', 'light', 'dark'];
+    applyTheme(order[(order.indexOf(storedTheme()) + 1) % order.length]);
+  });
+  $('t-select').addEventListener('change', function () { applyTheme($('t-select').value); });
+  applyTheme(storedTheme());
+
+  // ---------- branding: from the site pack, never hard-coded ----------
+  function initials(name) {
+    var words = String(name || '').trim().split(/[\s\-–—_.]+/).filter(function (w) { return /[\p{L}\p{N}]/u.test(w); });
+    if (!words.length) return 'A';
+    var letters = words.length === 1 ? Array.from(words[0]).slice(0, 2) : words.slice(0, 2).map(function (w) { return Array.from(w)[0]; });
+    return letters.join('').toUpperCase();
+  }
+  function applyBrand(name, logo) {
+    if (!name) return;
+    state.siteName = name;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-site-name]'), function (n) { n.textContent = name; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-brand-mark]'), function (mark) {
+      mark.textContent = '';
+      // Only a plain web or relative address is used as a logo; anything else falls back to initials.
+      if (logo && /^(https?:\/\/|\/)[^\s"']+$/i.test(logo)) {
+        var img = h('img', { src: logo, alt: '' });
+        img.addEventListener('error', function () { mark.textContent = initials(name); });
+        mark.appendChild(img);
+      } else mark.textContent = initials(name);
+    });
+    setTitle();
+  }
+  fetch(API + '/api/ai/site', { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) { if (s) applyBrand((s.branding && s.branding.title) || s.name, s.branding && s.branding.logo); })
+    .catch(function () {});
+
+  // /asystent exists only on sites that turn it on (pages.assistant); show the link when it answers.
+  fetch(API + '/asystent', { method: 'HEAD' }).then(function (r) { if (r.ok) { $('assistant-link').href = API + '/asystent'; $('assistant-link').hidden = false; } }).catch(function () {});
+
+  // ---------- navigation: one section at a time, kept in location.hash ----------
+  var current = null;
+  var loaders = {};
+  function viewFromHash() { var v = location.hash.replace(/^#/, ''); return VIEWS.indexOf(v) >= 0 ? v : 'overview'; }
+  function setTitle() {
+    var section = current ? $('view-' + current).getAttribute('data-title') : '';
+    document.title = [section, state.siteName, 'Адмін-панель'].filter(Boolean).join(' · ');
+  }
+  function showView(name, focus) {
+    current = name;
+    VIEWS.forEach(function (v) { $('view-' + v).hidden = v !== name; });
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+      if (a.getAttribute('data-view') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    setTitle();
+    closeNav(false);
+    if (loaders[name]) loaders[name]();
+    if (focus) $('h-' + name).focus();
+  }
+  window.addEventListener('hashchange', function () { if (state.signedIn) showView(viewFromHash(), true); });
+  // A click on the section already open changes no hash: still close the drawer and move focus there.
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+    a.addEventListener('click', function () { if (a.getAttribute('data-view') === current) { closeNav(false); $('h-' + current).focus(); } });
+  });
+
+  // Narrow screens: the menu is a drawer behind the burger.
+  // While it is open the page behind it is inert, so Tab stays in the menu (and the burger that closes it).
+  function openNav() {
+    $('app-view').classList.add('nav-open'); $('nav-toggle').setAttribute('aria-expanded', 'true');
+    $('main').inert = true;
+    var a = document.querySelector('.nav-link[aria-current]'); if (a) a.focus();
+  }
+  function closeNav(restore) {
+    if (!$('app-view').classList.contains('nav-open')) return;
+    $('app-view').classList.remove('nav-open'); $('nav-toggle').setAttribute('aria-expanded', 'false');
+    $('main').inert = false;
+    if (restore) $('nav-toggle').focus();
+  }
+  $('nav-toggle').addEventListener('click', function () { if ($('app-view').classList.contains('nav-open')) closeNav(true); else openNav(); });
+  $('backdrop').addEventListener('click', function () { closeNav(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(true); });
+
+  // ---------- counters in the menu and on the overview ----------
+  function setCount(kind, n) {
+    var badge = document.querySelector('[data-count="' + kind + '"]');
+    if (badge && typeof n === 'number') { badge.querySelector('.v').textContent = String(n); badge.classList.toggle('hot', n > 0); }
+    var tile = document.querySelector('[data-ov-count="' + (kind === 'answers' ? 'records' : kind === 'files' ? 'uploads' : kind) + '"]');
+    if (tile && typeof n === 'number') tile.textContent = n.toLocaleString('uk-UA');
+  }
+
+  // ---------- list rendering, search and empty states ----------
+  function emptyState(title, hint) { return h('li', { class: 'empty' }, [icon('inbox'), h('b', { text: title }), hint ? h('span', { text: hint }) : null]); }
+  function loadingRow() { return h('li', { class: 'loading', text: 'Завантаження…' }); }
+  function listFailed(ul) { ul.textContent = ''; ul.appendChild(emptyState('Сервер недоступний', 'Спробуйте відкрити розділ ще раз.')); offline(); }
+  function filterList(listId) {
+    var input = document.querySelector('[data-filter="' + listId + '"]');
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var list = $(listId), shown = 0, total = 0;
+    Array.prototype.forEach.call(list.querySelectorAll(':scope > li.item'), function (li) {
+      total++;
+      var match = !q || li.getAttribute('data-search').indexOf(q) >= 0;
+      li.hidden = !match; if (match) shown++;
+    });
+    var none = list.querySelector(':scope > li.no-match');
+    if (total && !shown) { if (!none) list.appendChild(h('li', { class: 'empty no-match' }, [h('b', { text: 'Нічого не знайдено' }), h('span', { text: 'Змініть запит пошуку.' })])); }
+    else if (none) none.remove();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function (input) {
+    input.addEventListener('input', function () { filterList(input.getAttribute('data-filter')); });
+  });
+  function item(searchText, children, extraClass) {
+    return h('li', { class: 'item' + (extraClass ? ' ' + extraClass : ''), 'data-search': String(searchText).toLowerCase() }, children);
+  }
+  function writeButton(label, cls, onClick) {
+    var b = h('button', { class: 'btn small ' + (cls || ''), type: 'button', 'data-write': true, text: label });
+    b.disabled = state.readOnly;
+    b.addEventListener('click', function () { onClick(b); });
+    return b;
+  }
+  function deleteButton(what, run) {
+    return writeButton('Видалити', 'danger', function (b) {
+      confirmAction('Видалити «' + what + '»? Цю дію не можна скасувати.', 'Видалити', function () {
+        busy(b, true);
+        run().then(function (r) {
+          busy(b, false);
+          if (r.status === 200) { toast('Видалено: ' + what, true); }
+          else toast(failMessage(r, 'Не вдалося видалити.'), false);
+        }).catch(function () { busy(b, false); offline(); });
+      });
+    });
+  }
+
+  // ---------- sign-in ----------
+  function showLogin() {
+    state.signedIn = false; state.user = null;
+    // Nothing of the previous account stays in the page for the next one to see.
+    ['q-list', 'r-list', 'l-list', 'f-list', 'qd-list', 'al-list', 'ov-chain-list'].forEach(function (id) { $(id).textContent = ''; });
+    $('ov-chain').hidden = true;
+    resetAlertForm();
+    Array.prototype.forEach.call(document.querySelectorAll('#ov-cards dd, [data-ov-count]'), function (n) { n.textContent = '—'; });
+    ['questions', 'quarantine'].forEach(function (k) { setCount(k, 0); });
+    $('ov-updated').textContent = '';
+    $('p-current').value = ''; $('p-new').value = '';
+    applyRole(null);
+    closeNav(false);
+    $('app-view').hidden = true; $('login-view').hidden = false;
+    setTimeout(function () { $('a-email').focus(); }, 0);
+  }
+  function applyRole(user) {
+    state.user = user;
+    state.readOnly = !!user && user.role === 'viewer';
+    $('readonly-note').hidden = !state.readOnly;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-write]'), function (el) { el.disabled = state.readOnly; });
+    var who = user ? (user.name ? user.name + ' · ' : '') + user.email + ' · ' + roleName(user.role) : '';
+    $('who').textContent = who;
+    $('s-who').textContent = who ? 'Ви увійшли як ' + who + '.' : '—';
+    $('p-user').value = user ? user.email : '';
+  }
+  function roleName(role) { return { owner: 'власник', admin: 'адміністратор', viewer: 'перегляд' }[role] || role; }
+  function showApp(user) {
+    state.signedIn = true;
+    applyRole(user);
+    $('login-view').hidden = true; $('app-view').hidden = false;
+    showView(viewFromHash(), false);
+    refreshCounts();
+  }
+  $('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('a-email').value.trim(), password = $('a-pass').value;
+    if (!email || !password) { $('login-msg').textContent = 'Введіть email і пароль.'; return; }
+    busy($('login-btn'), true); $('login-msg').textContent = '';
+    api('/api/auth/login', { method: 'POST', json: { email: email, password: password }, allow401: true }).then(function (r) {
+      busy($('login-btn'), false);
+      if (r.status === 200) { $('a-pass').value = ''; showApp(r.body.user || null); }
+      else $('login-msg').textContent = failMessage(r, 'Невірний email або пароль.');
+    }).catch(function () { busy($('login-btn'), false); $('login-msg').textContent = 'Сервер недоступний.'; });
+  });
+  function logout(btn) {
+    busy(btn, true);
+    api('/api/auth/logout', { method: 'POST', json: {} }).then(function () { busy(btn, false); showLogin(); })
+      .catch(function () { busy(btn, false); offline(); });
+  }
+  $('logout').addEventListener('click', function () { logout($('logout')); });
+  $('logout-2').addEventListener('click', function () { logout($('logout-2')); });
+
+  fetch(API + '/api/admin/status').then(function (r) { return r.json(); }).then(function (s) {
+    if (s && s.enabled === false) $('login-hint').textContent = 'Адмін-панель вимкнена: не налаштовано ні входу паролем, ні дозволеного токена (ALLOW_ADMIN_TOKEN).';
+  }).catch(function () {});
+
+  api('/api/auth/me', { allow401: true }).then(function (r) {
+    if (r.status === 200) showApp(r.body.user || null); else showLogin();
+  }).catch(function () { showLogin(); $('login-msg').textContent = 'Сервер недоступний.'; });
+
+  // ---------- password ----------
+  $('p-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var current = $('p-current').value, next = $('p-new').value;
+    if (next.length < 10) { toast('Новий пароль — мінімум 10 символів.', false); $('p-new').focus(); return; }
+    busy($('p-save'), true);
+    api('/api/auth/change-password', { method: 'POST', json: { current: current, next: next } }).then(function (r) {
+      busy($('p-save'), false);
+      if (r.status === 200) { $('p-current').value = ''; $('p-new').value = ''; toast('Пароль змінено.', true); }
+      else toast(failMessage(r), false);
+    }).catch(function () { busy($('p-save'), false); offline(); });
+  });
+
+  // ---------- overview ----------
+  function pill(id, kind, label) { var p = $(id); p.className = 'pill' + (kind ? ' ' + kind : ''); p.textContent = label; }
+  var WEBHOOK_STATE = { idle: 'Очікує подій', waiting: 'Заплановано', running: 'Виконується' };
+  function loadOverview() {
+    var btn = $('ov-refresh');
+    busy(btn, true);
+    return api('/api/admin/overview').then(function (r) {
+      busy(btn, false);
+      if (r.status !== 200) { toast(failMessage(r, 'Не вдалося отримати стан системи.'), false); return; }
+      var o = r.body;
+      if (o.site) applyBrand(o.site.name, o.site.logo);
+      text('ov-site-name', o.site && o.site.name);
+      text('ov-site-locale', o.site && o.site.locale);
+
+      text('ov-docs', o.index ? num(o.index.documents) : null);
+      text('ov-chunks', o.index ? num(o.index.chunks) : null);
+      text('ov-collection', o.index && o.index.collection);
+
+      var c = o.contract;
+      text('ov-contract-version', c ? 'v' + c.version : null);
+      text('ov-contract-unstamped', c ? num(c.unstamped) : null);
+      text('ov-contract-other', c ? num(c.other_build) : null);
+      if (!c) pill('ov-contract-pill', '', 'Невідомо');
+      else if (c.drift) pill('ov-contract-pill', 'warn', 'Розсинхрон');
+      else pill('ov-contract-pill', 'ok', 'Узгоджено');
+      var warnings = $('ov-contract-warnings'); warnings.textContent = '';
+      (c && c.warnings || []).forEach(function (w) { warnings.appendChild(h('li', { text: w })); });
+      $('ov-contract-details').hidden = !(c && c.warnings && c.warnings.length);
+
+      var l = o.llm;
+      text('ov-llm-model', l && l.model);
+      text('ov-llm-active', l ? num(l.active) : null);
+      text('ov-llm-waiting', l ? num(l.waiting) : null);
+      if (!l) pill('ov-llm-pill', '', 'Невідомо');
+      else if (!l.reachable) pill('ov-llm-pill', 'bad', 'Недоступна');
+      else if (!l.model_available) pill('ov-llm-pill', 'warn', 'Модель не знайдена');
+      else pill('ov-llm-pill', 'ok', 'Доступна');
+      renderChain(o.llm_chain);
+
+      var w = o.webhook;
+      if (!w) { pill('ov-webhook-pill', '', 'Вимкнено'); text('ov-webhook-last', null); text('ov-webhook-summary', null); }
+      else {
+        pill('ov-webhook-pill', w.state === 'idle' ? 'ok' : 'warn', WEBHOOK_STATE[w.state] || w.state);
+        var last = w.last;
+        text('ov-webhook-last', last ? when(last.finishedAt || last.startedAt) + (last.finishedAt ? '' : ' (триває)') : 'Ще не запускалось');
+        var summary = null;
+        if (last && last.error) summary = 'Помилка: ' + last.error;
+        else if (last && last.stats) {
+          var s = last.stats;
+          summary = 'документів ' + num(s.documents) + ', нових ' + num(s.created) + ', змінених ' + num(s.changed) + ', видалених ' + num(s.deleted) + (s.errors ? ', помилок ' + num(s.errors) : '');
+        }
+        if (w.pending) summary = (summary ? summary + '; ' : '') + 'у черзі викликів: ' + num(w.pending);
+        text('ov-webhook-summary', summary);
+      }
+
+      var st = o.setup;
+      if (!st) { pill('ov-setup-pill', '', 'Невідомо'); text('ov-setup-at', null); }
+      else if (st.closed) { pill('ov-setup-pill', 'ok', 'Закритий'); text('ov-setup-at', st.closed_at ? when(st.closed_at) : 'так'); }
+      else { pill('ov-setup-pill', 'warn', 'Відкритий'); text('ov-setup-at', 'ні: /setup доступний'); }
+
+      var counts = o.counts || {};
+      ['questions', 'quarantine', 'records', 'links', 'uploads'].forEach(function (k) {
+        var n = counts[k];
+        var tile = document.querySelector('[data-ov-count="' + k + '"]');
+        tile.textContent = typeof n === 'number' ? n.toLocaleString('uk-UA') : '—';
+      });
+      setCount('questions', counts.questions); setCount('quarantine', counts.quarantine);
+      $('ov-updated').textContent = 'Оновлено ' + new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    }).catch(function () { busy(btn, false); offline(); });
+  }
+  $('ov-refresh').addEventListener('click', loadOverview);
+  loaders.overview = loadOverview;
+  function refreshCounts() {
+    // The menu badges must be right on every section, not only after the overview loads.
+    api('/api/admin/questions').then(function (r) { if (r.status === 200) setCount('questions', (r.body.questions || []).length); }).catch(function () {});
+    api('/api/admin/quarantine').then(function (r) { if (r.status === 200) setCount('quarantine', (r.body.items || []).length); }).catch(function () {});
+  }
+
+  // ---------- unanswered questions ----------
+  function questionWords(t) {
+    return String(t).toLowerCase().replace(/[.,!?;:()"'«»„“”]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; });
+  }
+  function similarQuestions(a, b) {
+    var A = questionWords(a), B = questionWords(b);
+    if (!A.length || !B.length) return false;
+    var set = {}, inter = 0;
+    A.forEach(function (w) { set[w] = 1; });
+    B.forEach(function (w) { if (set[w]) inter++; });
+    var union = A.length + B.length - inter;
+    return union > 0 && inter / union >= 0.55;
+  }
+  function groupQuestions(qs) {
+    var groups = [];
+    qs.forEach(function (q) {
+      for (var i = 0; i < groups.length; i++) if (similarQuestions(groups[i][0].question, q.question)) { groups[i].push(q); return; }
+      groups.push([q]);
+    });
+    return groups;
+  }
+  function loadQuestions() {
+    var ul = $('q-list');
+    if (!ul.children.length) ul.appendChild(loadingRow());
+    return api('/api/admin/questions').then(function (r) {
+      if (r.status !== 200) { ul.textContent = ''; ul.appendChild(emptyState('Не вдалося завантажити питання', failMessage(r))); return; }
+      var qs = r.body.questions || [];
+      setCount('questions', qs.length);
+      ul.textContent = '';
+      if (!qs.length) { ul.appendChild(emptyState('Нових питань немає', 'Коли асистент не знайде відповіді, питання з’явиться тут.')); return; }
+      groupQuestions(qs).forEach(function (group, gi) {
+        var primary = group[0];
+        var total = group.reduce(function (n, q) { return n + q.count; }, 0);
+        var taId = 'qa-' + gi, srcId = 'qs-' + gi;
+        var ta = h('textarea', { id: taId, rows: '3', placeholder: 'Відповідь для чату…', 'data-write': true });
+        var src = h('input', { id: srcId, type: 'text', placeholder: 'Сторінка, документ, таблиця або «адміністратор»', 'data-write': true });
+        ta.disabled = src.disabled = state.readOnly;
+        var publish = writeButton(group.length > 1 ? 'Опублікувати для всіх (' + group.length + ')' : 'Опублікувати відповідь', 'primary', function (b) {
+          var answer = ta.value.trim();
+          if (!answer) { toast('Впишіть відповідь.', false); ta.focus(); return; }
+          var payload = { answer: answer, question_ids: group.map(function (q) { return q.id; }) };
+          if (src.value.trim()) payload.source = src.value.trim();
+          busy(b, true);
+          api('/api/admin/questions/' + encodeURIComponent(primary.id) + '/answer', { method: 'POST', json: payload }).then(function (res) {
+            busy(b, false);
+            if (res.status === 201) { toast('Відповідь додано й проіндексовано.', true); loadQuestions(); }
+            else toast(failMessage(res), false);
+          }).catch(function () { busy(b, false); offline(); });
+        });
+        var dismiss = writeButton('Видалити', 'danger', function (b) {
+          var what = group.length > 1 ? group.length + ' схожих питань' : 'питання';
+          confirmAction('Видалити ' + what + ' без відповіді?', 'Видалити', function () {
+            busy(b, true);
+            Promise.all(group.map(function (q) { return api('/api/admin/questions/' + encodeURIComponent(q.id), { method: 'DELETE' }); }))
+              .then(function (rs) {
+                busy(b, false);
+                var bad = rs.filter(function (x) { return x.status !== 200; });
+                if (bad.length) toast(failMessage(bad[0], 'Не все вдалося видалити.'), false); else toast('Питання видалено.', true);
+                loadQuestions();
+              }).catch(function () { busy(b, false); offline(); });
+          });
+        });
+        var meta = 'Згадувань: ' + total + ' · останнє: ' + when(primary.last_seen) + (group.length > 1 ? ' · схожих питань: ' + group.length : '');
+        var similar = group.length > 1 ? h('div', { class: 'note' }, [h('b', { text: 'Схожі: ' }), group.slice(1).map(function (q) { return q.question; }).join(' · ')]) : null;
+        ul.appendChild(item(group.map(function (q) { return q.question; }).join(' '), [
+          h('div', { class: 'item-title', text: primary.question }),
+          h('div', { class: 'item-meta', text: meta }),
+          h('div', { class: 'item-body' }, [
+            similar,
+            h('div', {}, [h('label', { for: taId, text: 'Відповідь' }), ta]),
+            h('div', {}, [h('label', { for: srcId, text: 'Джерело (необов’язково)' }), src]),
+            h('div', { class: 'actions' }, [publish, dismiss]),
+          ]),
+        ], 'stack'));
+      });
+      filterList('q-list');
+    }).catch(function () { listFailed(ul); });
+  }
+  loaders.questions = loadQuestions;
+
+  // ---------- manual answers ----------
+  $('r-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = $('r-title').value.trim();
+    var questions = $('r-q').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    var answer = $('r-a').value.trim();
+    if (!title || !questions.length || !answer) {
+      toast('Заповніть назву, питання й відповідь.', false);
+      (!title ? $('r-title') : !questions.length ? $('r-q') : $('r-a')).focus();
+      return;
+    }
+    var rec = { title: title, questions: questions, answer: answer };
+    var src = $('r-src').value.trim(); if (src) rec.source_label = src;
+    var until = $('r-until').value.trim(); if (until) rec.valid_until = until;
+    busy($('r-save'), true);
+    api('/api/admin/manual', { method: 'POST', json: rec }).then(function (r) {
+      busy($('r-save'), false);
+      if (r.status === 201) {
+        toast('Відповідь додано й проіндексовано.', true);
+        ['r-title', 'r-q', 'r-a', 'r-src', 'r-until'].forEach(function (id) { $(id).value = ''; });
+        loadRecords();
+      } else toast(failMessage(r), false);
+    }).catch(function () { busy($('r-save'), false); offline(); });
+  });
+  function loadRecords() {
+    var ul = $('r-list');
+    if (!ul.children.length) ul.appendChild(loadingRow());
+    return api('/api/admin/manual').then(function (r) {
+      if (r.status !== 200) { ul.textContent = ''; ul.appendChild(emptyState('Не вдалося завантажити відповіді', failMessage(r))); return; }
+      var recs = r.body.records || [];
+      ul.textContent = '';
+      if (!recs.length) { ul.appendChild(emptyState('Відповідей ще немає', 'Додайте першу через форму вище.')); return; }
+      recs.forEach(function (rec) {
+        var tags = [];
+        if (rec.unreadable) tags.push(h('span', { class: 'tag bad', text: 'не читається' }));
+        if (rec.valid_until) tags.push(h('span', { class: 'tag', text: 'актуально до ' + rec.valid_until }));
+        if (rec.source_label) tags.push(h('span', { class: 'tag', text: rec.source_label }));
+        var qs = (rec.questions || []).join(' · ');
+        var li = item([rec.title, qs, rec.answer || '', rec.source_label || ''].join(' '), [
+          h('div', { class: 'item-main' }, [
+            h('div', { class: 'item-title', text: rec.title }),
+            qs ? h('div', { class: 'item-meta', text: qs }) : null,
+            tags.length ? h('div', { class: 'item-meta' }, tags) : null,
+          ]),
+          h('div', { class: 'item-side' }, [deleteButton(rec.title, function () {
+            return api('/api/admin/manual/' + encodeURIComponent(rec.id), { method: 'DELETE' }).then(function (x) { loadRecords(); return x; });
+          })]),
+        ]);
+        ul.appendChild(li);
+      });
+      filterList('r-list');
+    }).catch(function () { listFailed(ul); });
+  }
+  loaders.answers = loadRecords;
+
+  // ---------- links ----------
+  $('l-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = $('l-url').value.trim();
+    if (!url) { toast('Вставте посилання.', false); $('l-url').focus(); return; }
+    busy($('l-save'), true);
+    api('/api/admin/link', { method: 'POST', json: { url: url } }).then(function (r) {
+      busy($('l-save'), false);
+      if (r.status === 201) { toast('Проіндексовано (' + num(r.body.chars) + ' символів).', true); $('l-url').value = ''; loadLinks(); }
+      else toast(failMessage(r), false);
+    }).catch(function () { busy($('l-save'), false); offline(); });
+  });
+  function loadLinks() {
+    var ul = $('l-list');
+    if (!ul.children.length) ul.appendChild(loadingRow());
+    return api('/api/admin/links').then(function (r) {
+      if (r.status !== 200) { ul.textContent = ''; ul.appendChild(emptyState('Не вдалося завантажити посилання', failMessage(r))); return; }
+      var links = r.body.links || [];
+      ul.textContent = '';
+      if (!links.length) { ul.appendChild(emptyState('Посилань ще немає', 'Вставте адресу сторінки у формі вище.')); return; }
+      links.forEach(function (lk) {
+        var label = lk.title || lk.url;
+        var meta = h('div', { class: 'item-meta' });
+        if (lk.url) meta.appendChild(h('a', { href: lk.url, target: '_blank', rel: 'noopener', text: lk.url }));
+        if (lk.added_at) meta.appendChild(document.createTextNode((lk.url ? ' · ' : '') + 'додано ' + when(lk.added_at)));
+        ul.appendChild(item(label + ' ' + (lk.url || ''), [
+          h('div', { class: 'item-main' }, [h('div', { class: 'item-title', text: label }), meta]),
+          h('div', { class: 'item-side' }, [deleteButton(label, function () {
+            return api('/api/admin/links/' + encodeURIComponent(lk.id), { method: 'DELETE' }).then(function (x) { loadLinks(); return x; });
+          })]),
+        ]));
+      });
+      filterList('l-list');
+    }).catch(function () { listFailed(ul); });
+  }
+  loaders.links = loadLinks;
+
+  // ---------- files ----------
+  var drop = $('f-drop'), fileInput = $('f-input');
+  var IDLE = 'Оберіть файл або перетягніть сюди';
+  function human(bytes) {
+    if (bytes < 1024) return bytes + ' Б';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' КБ';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+  }
+  function resetFile() { fileInput.value = ''; $('f-name').textContent = IDLE; drop.classList.remove('has-file'); }
+  function acceptFile(file) {
+    if (!file) return;
+    if (!/\.(pdf|docx|txt|md|markdown)$/i.test(file.name)) { toast('Лише PDF, DOCX, TXT або MD.', false); resetFile(); return; }
+    if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { toast('Файл більший за ' + MAX_UPLOAD_MB + ' МБ.', false); resetFile(); return; }
+    $('f-name').textContent = file.name + ' · ' + human(file.size);
+    drop.classList.add('has-file');
+  }
+  fileInput.addEventListener('change', function () { acceptFile(fileInput.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); if (!state.readOnly) drop.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop', function (e) {
+    if (state.readOnly) return;
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!file) return;
+    try { var dt = new DataTransfer(); dt.items.add(file); fileInput.files = dt.files; } catch (err) {}
+    acceptFile(file);
+  });
+  $('f-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = fileInput.files[0];
+    if (!f) { toast('Оберіть файл.', false); fileInput.focus(); return; }
+    var fd = new FormData(); fd.append('file', f);
+    busy($('f-save'), true);
+    api('/api/admin/upload', { method: 'POST', form: fd }).then(function (r) {
+      busy($('f-save'), false);
+      if (r.status === 201) { toast('Проіндексовано (' + num(r.body.chars) + ' символів).', true); resetFile(); loadUploads(); }
+      else toast(failMessage(r), false);
+    }).catch(function () { busy($('f-save'), false); offline(); });
+  });
+  function loadUploads() {
+    var ul = $('f-list');
+    if (!ul.children.length) ul.appendChild(loadingRow());
+    return api('/api/admin/uploads').then(function (r) {
+      if (r.status !== 200) { ul.textContent = ''; ul.appendChild(emptyState('Не вдалося завантажити список файлів', failMessage(r))); return; }
+      var files = r.body.files || [];
+      ul.textContent = '';
+      if (!files.length) { ul.appendChild(emptyState('Файлів ще немає', 'Завантажте перший файл через форму вище.')); return; }
+      files.forEach(function (name) {
+        ul.appendChild(item(name, [
+          h('div', { class: 'item-main' }, [h('div', { class: 'item-title', text: name })]),
+          h('div', { class: 'item-side' }, [deleteButton(name, function () {
+            return api('/api/admin/uploads/' + encodeURIComponent(name), { method: 'DELETE' }).then(function (x) { loadUploads(); return x; });
+          })]),
+        ]));
+      });
+      filterList('f-list');
+    }).catch(function () { listFailed(ul); });
+  }
+  loaders.files = loadUploads;
+
+  // ---------- quarantine ----------
+  function loadQuarantine() {
+    var ul = $('qd-list');
+    if (!ul.children.length) ul.appendChild(loadingRow());
+    return api('/api/admin/quarantine').then(function (r) {
+      if (r.status !== 200) { ul.textContent = ''; ul.appendChild(emptyState('Не вдалося завантажити карантин', failMessage(r))); return; }
+      var items = r.body.items || [];
+      setCount('quarantine', items.length);
+      ul.textContent = '';
+      if (!items.length) { ul.appendChild(emptyState('Карантин порожній', 'Документи, які зупинить сканер безпеки, з’являться тут.')); return; }
+      items.forEach(function (it) {
+        var label = it.title || it.source;
+        var approve = writeButton('Схвалити й індексувати', 'primary', function (b) {
+          busy(b, true);
+          api('/api/admin/quarantine/' + encodeURIComponent(it.id) + '/approve', { method: 'POST' }).then(function (res) {
+            busy(b, false);
+            if (res.status === 201) { toast('Схвалено й проіндексовано: ' + label, true); loadQuarantine(); }
+            else toast(failMessage(res), false);
+          }).catch(function () { busy(b, false); offline(); });
+        });
+        var reject = writeButton('Видалити', 'danger', function (b) {
+          confirmAction('Відхилити й видалити документ «' + label + '»?', 'Видалити', function () {
+            busy(b, true);
+            api('/api/admin/quarantine/' + encodeURIComponent(it.id), { method: 'DELETE' }).then(function (res) {
+              busy(b, false);
+              if (res.status === 200) toast('Документ відхилено.', true); else toast(failMessage(res), false);
+              loadQuarantine();
+            }).catch(function () { busy(b, false); offline(); });
+          });
+        });
+        ul.appendChild(item([label, it.source, (it.reasons || []).join(' ')].join(' '), [
+          h('div', { class: 'item-title', text: label }),
+          h('div', { class: 'item-meta', text: 'Джерело: ' + it.source + ' · ' + when(it.quarantined_at) + ' · спроб: ' + it.attempts }),
+          h('div', { class: 'item-body' }, [
+            h('div', { class: 'note' }, [h('b', { text: 'Причина: ' }), (it.reasons || []).join(', ')]),
+            h('div', { class: 'note', text: it.preview || '(порожній текст)' }),
+            h('div', { class: 'actions' }, [approve, reject]),
+          ]),
+        ], 'stack'));
+      });
+      filterList('qd-list');
+    }).catch(function () { listFailed(ul); });
+  }
+  loaders.quarantine = loadQuarantine;
+
+  // ---------- overview: models (LLM fallback chain) ----------
+  var CHAIN_STATE = { ok: ['ok', 'Працює'], down: ['bad', 'Не відповідає'], unknown: ['', 'Невідомо'] };
+  function shorten(s, max) { s = String(s); return s.length > max ? s.slice(0, max - 1) + '…' : s; }
+  function renderChain(chain) {
+    var card = $('ov-chain'), ul = $('ov-chain-list');
+    ul.textContent = '';
+    var links = chain && Array.isArray(chain.links) ? chain.links : null;
+    card.hidden = !links;
+    if (!links) { text('ov-chain-last', null); return; }
+    links.forEach(function (lk) {
+      var st = CHAIN_STATE[lk.state] || CHAIN_STATE.unknown;
+      var kids = [
+        h('div', { class: 'chain-head' }, [
+          h('span', { class: 'chain-name', text: lk.name || lk.id }),
+          h('span', { class: 'pill' + (st[0] ? ' ' + st[0] : ''), text: st[1] }),
+        ]),
+        h('div', { class: 'item-meta' }, [lk.cloud ? h('span', { class: 'tag', text: 'хмара' }) : null, 'Модель: ', h('code', { text: lk.model || '—' })]),
+      ];
+      if (lk.lastError) kids.push(h('div', { class: 'note' }, [h('b', { text: 'Остання помилка: ' }), shorten(lk.lastError, 200) + (lk.lastErrorAt ? ' · ' + when(lk.lastErrorAt) : '')]));
+      ul.appendChild(h('li', {}, kids));
+    });
+    var answered = chain.lastAnsweredBy ? links.filter(function (lk) { return lk.id === chain.lastAnsweredBy; })[0] : null;
+    text('ov-chain-last', answered ? (answered.name || answered.id) : chain.lastAnsweredBy ? chain.lastAnsweredBy : 'ще немає');
+  }
+
+  // ---------- alerts (Telegram destinations) ----------
+  var MAX_DESTINATIONS = 10;
+  var alertKinds = [];      // [{ kind, label }] from GET /api/admin/alerts
+  var alertKindBoxes = [];  // one checkbox per kind, in the server's order
+  var editingId = null;     // id of the destination in the form; null for a new one
+  function alertPath(id) { return '/api/admin/alerts/' + encodeURIComponent(id); }
+  function kindLabel(kind) {
+    var found = alertKinds.filter(function (k) { return k.kind === kind; })[0];
+    return found ? found.label : String(kind);
+  }
+  function buildKindBoxes(kinds) {
+    if (alertKindBoxes.length || !kinds.length) return;
+    var box = $('al-kinds');
+    box.textContent = '';
+    kinds.forEach(function (k) {
+      var cb = h('input', { type: 'checkbox', value: k.kind, 'data-write': true });
+      cb.checked = true; // a new destination starts with every kind on
+      cb.disabled = state.readOnly;
+      alertKindBoxes.push(cb);
+      box.appendChild(h('label', { class: 'check' }, [cb, h('span', { text: k.label })]));
+    });
+  }
+  function selectedKinds() { return alertKindBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
+  // The token field is always empty: the server keeps the stored token and never sends it back.
+  function fillAlertForm(d) {
+    editingId = d ? d.id : null;
+    $('al-form-h').textContent = d ? 'Змінити призначення' : 'Нове призначення';
+    $('al-form-hint').textContent = d ? 'Змініть потрібне. Токен залиште порожнім, щоб не змінювати його.' : 'Бот надсилатиме обрані сповіщення в один чат Telegram.';
+    $('al-name').value = d ? String(d.name || '') : '';
+    $('al-chat').value = d ? String(d.chatId || '') : '';
+    $('al-token').value = '';
+    $('al-token').placeholder = d ? 'залиште порожнім, щоб не змінювати' : '123456:ABC-…';
+    $('al-enabled').checked = d ? !!d.enabled : true;
+    var on = d ? (d.kinds || []) : null;
+    alertKindBoxes.forEach(function (b) { b.checked = on ? on.indexOf(b.value) >= 0 : true; });
+    $('al-save').textContent = d ? 'Зберегти' : 'Додати';
+    $('al-cancel').hidden = !d;
+  }
+  function resetAlertForm() { fillAlertForm(null); }
+  function openEdit(d) {
+    fillAlertForm(d);
+    $('al-form').scrollIntoView({ block: 'start' });
+    $('al-name').focus();
+  }
+  $('al-cancel').addEventListener('click', resetAlertForm);
+  $('al-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('al-name').value.trim(), chat = $('al-chat').value.trim(), token = $('al-token').value.trim();
+    if (!name) { toast('Вкажіть назву призначення.', false); $('al-name').focus(); return; }
+    if (!chat) { toast('Вкажіть chat id.', false); $('al-chat').focus(); return; }
+    if (!editingId && !token) { toast('Вставте токен бота.', false); $('al-token').focus(); return; }
+    var body = { name: name, chatId: chat, enabled: $('al-enabled').checked, kinds: selectedKinds() };
+    // An omitted token keeps the stored one (on edit only).
+    if (token) body.token = token;
+    var id = editingId;
+    busy($('al-save'), true);
+    var req = id
+      ? api(alertPath(id), { method: 'PUT', json: body })
+      : api('/api/admin/alerts', { method: 'POST', json: body });
+    req.then(function (r) {
+      busy($('al-save'), false);
+      if (r.status === (id ? 200 : 201)) {
+        toast(id ? 'Зміни збережено.' : 'Призначення додано.', true);
+        resetAlertForm();
+        loadAlerts();
+      } else toast(failMessage(r, 'Не вдалося зберегти.'), false);
+    }).catch(function () { busy($('al-save'), false); offline(); });
+  });
+  function testAlert(d, b) {
+    busy(b, true);
+    api(alertPath(d.id) + '/test', { method: 'POST', json: {} }).then(function (r) {
+      busy(b, false);
+      if (r.status === 200 && r.body.ok === true) toast('Тестове сповіщення надіслано до «' + d.name + '».', true);
+      else toast(failMessage(r, 'Не вдалося надіслати тестове сповіщення.'), false);
+    }).catch(function () { busy(b, false); offline(); });
+  }
+  function renderAlerts(list) {
+    var ul = $('al-list');
+    ul.textContent = '';
+    if (!list.length) { ul.appendChild(emptyState('Призначень ще немає', 'Додайте перше через форму вище.')); return; }
+    list.forEach(function (d) {
+      var kinds = d.kinds || [];
+      var tags = kinds.length
+        ? kinds.map(function (k) { return h('span', { class: 'tag', text: kindLabel(k) }); })
+        : [h('span', { class: 'tag', text: 'жодне сповіщення не обрано' })];
+      var toggle = h('input', { type: 'checkbox', 'data-write': true });
+      toggle.checked = !!d.enabled;
+      toggle.disabled = state.readOnly;
+      var toggleText = h('span', { text: d.enabled ? 'Увімкнено' : 'Вимкнено' });
+      toggle.addEventListener('change', function () {
+        var want = toggle.checked;
+        toggle.disabled = true;
+        api(alertPath(d.id), { method: 'PUT', json: { enabled: want } }).then(function (r) {
+          toggle.disabled = state.readOnly;
+          if (r.status === 200) { toast(want ? 'Призначення увімкнено.' : 'Призначення вимкнено.', true); loadAlerts(); }
+          else { toggle.checked = !want; toast(failMessage(r, 'Не вдалося змінити.'), false); }
+        }).catch(function () { toggle.disabled = state.readOnly; toggle.checked = !want; offline(); });
+      });
+      ul.appendChild(item([d.name, d.chatId, kinds.map(kindLabel).join(' ')].join(' '), [
+        h('div', { class: 'item-main' }, [
+          h('div', { class: 'item-title', text: d.name }),
+          h('div', { class: 'item-meta' }, ['Chat id: ', h('code', { text: d.chatId })]),
+          h('div', { class: 'item-meta' }, ['Токен: ', h('code', { text: d.tokenMasked || '…' })]),
+          h('div', { class: 'item-meta' }, tags),
+        ]),
+        h('div', { class: 'item-side' }, [
+          h('label', { class: 'check' }, [toggle, toggleText]),
+          writeButton('Тест', '', function (b) { testAlert(d, b); }),
+          writeButton('Змінити', '', function () { openEdit(d); }),
+          deleteButton(d.name, function () {
+            return api(alertPath(d.id), { method: 'DELETE' }).then(function (x) {
+              if (editingId === d.id) resetAlertForm();
+              loadAlerts();
+              return x;
+            });
+          }),
+        ]),
+      ]));
+    });
+  }
+  function loadAlerts() {
+    var ul = $('al-list');
+    if (!ul.children.length) ul.appendChild(loadingRow());
+    return api('/api/admin/alerts').then(function (r) {
+      if (r.status !== 200) { ul.textContent = ''; ul.appendChild(emptyState('Не вдалося завантажити сповіщення', failMessage(r))); return; }
+      alertKinds = Array.isArray(r.body.kinds) ? r.body.kinds : [];
+      buildKindBoxes(alertKinds);
+      var list = Array.isArray(r.body.destinations) ? r.body.destinations : [];
+      $('al-count').textContent = list.length + ' з ' + MAX_DESTINATIONS;
+      // The destination being edited was deleted elsewhere: drop the form instead of saving into nothing.
+      if (editingId && !list.some(function (d) { return d.id === editingId; })) resetAlertForm();
+      renderAlerts(list);
+      // alerts.json could not be read at startup: say so instead of an empty list that looks normal.
+      if (r.body.fileError) { ul.textContent = ''; ul.appendChild(emptyState('Сповіщення вимкнено', String(r.body.fileError))); }
+    }).catch(function () { listFailed(ul); });
+  }
+  loaders.alerts = loadAlerts;
+  resetAlertForm();
+})();
+</script>
+</body>
+</html>

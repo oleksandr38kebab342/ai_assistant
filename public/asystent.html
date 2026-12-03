@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  /* Institute palette: cobalt #0047ab accent, dark-navy #273c66 header/buttons, Nunito, light surfaces. */
+  :root{
+    --navy:#273c66;--navy-hover:#203154;--blue:#0047ab;--blue-dark:#003278;
+    --bg:#f3f6f9;--surface:#ffffff;--tint:#e7f4f6;--ink:#1f1f1f;--ink-2:#4a5560;--muted:#7b858d;--rule:#dfe9eb;
+    --sans:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --shadow:0 4px 6px -1px rgba(39,60,102,.10),0 2px 4px -1px rgba(39,60,102,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);display:flex;flex-direction:column;-webkit-text-size-adjust:100%;}
+  header.bar{flex:none;background:var(--navy);color:#fff;
+    padding:12px clamp(14px,4vw,28px);padding-top:calc(12px + env(safe-area-inset-top,0px));
+    display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{width:36px;height:36px;border-radius:9px;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none;letter-spacing:-.02em}
+  .brand h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+  .brand .sub{font-size:12px;color:#c9d4e8;font-weight:600}
+  .bar .spacer{flex:1}
+  .bar a.home{font:700 13px/1 var(--sans);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;white-space:nowrap}
+  .bar a.home:hover{background:rgba(255,255,255,.12)}
+  main{flex:1;overflow-y:auto;overflow-x:hidden}
+  .wrap{max-width:760px;margin:0 auto;padding:22px clamp(14px,4vw,24px) 10px;display:flex;flex-direction:column;gap:14px}
+  .msg{display:flex;gap:10px;max-width:100%}
+  .msg.user{flex-direction:row-reverse}
+  .bubble{padding:12px 16px;border-radius:16px;max-width:82%;min-width:0;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+  .msg.bot .bubble{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-bottom-left-radius:5px}
+  .msg.user .bubble{background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+  .bubble p{margin:.4em 0}.bubble p:first-child{margin-top:0}.bubble p:last-child{margin-bottom:0}
+  .bubble ul,.bubble ol{margin:.4em 0;padding-left:1.25em}.bubble li{margin:.2em 0}
+  .bubble strong{font-weight:700}
+  .bubble code{font:.9em ui-monospace,Consolas,monospace;background:var(--tint);padding:.1em .35em;border-radius:4px}
+  .sources{margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);font-weight:600}
+  .sources a{color:var(--blue)}
+  .typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  .intro{color:var(--ink-2);text-align:center;padding:36px 10px}
+  .intro .mark{width:56px;height:56px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin:0 auto 14px}
+  .intro h2{color:var(--ink);font-size:22px;margin:0 0 6px;font-weight:800}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .chip{font:600 13.5px/1 var(--sans);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:10px 15px;cursor:pointer;color:var(--blue)}
+  .chip:hover{border-color:var(--blue);background:var(--tint)}
+  footer.compose{flex:none;background:var(--surface);border-top:1px solid var(--rule);
+    padding:12px clamp(14px,4vw,28px);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .compose form{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:flex-end}
+  textarea{flex:1;resize:none;font:16px/1.4 var(--sans);color:var(--ink);background:var(--bg);
+    border:1px solid var(--rule);border-radius:14px;padding:12px 15px;max-height:140px;min-height:48px;outline:none}
+  textarea:focus{border-color:var(--blue)}
+  button.send{flex:none;width:48px;height:48px;border-radius:14px;border:none;background:var(--navy);color:#fff;font-size:19px;cursor:pointer}
+  button.send:hover{background:var(--navy-hover)}
+  button.send:disabled{opacity:.5;cursor:default}
+  .note{max-width:760px;margin:7px auto 0;font-size:11.5px;color:var(--muted);text-align:center}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.typing span{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="logo">A'N</span>
+    <div><h1 id="brand-title">AI assistant</h1><div class="sub" id="brand-sub">Answers from the site's materials.</div></div>
+  </div>
+  <span class="spacer"></span>
+  <a class="home" id="home" href="/">To the site</a>
+</header>
+<main id="main">
+  <div class="wrap" id="wrap">
+    <div class="intro" id="intro">
+      <div class="mark">A'N</div>
+      <h2 id="intro-heading">Ask a question</h2>
+      <div id="intro-text">Ask about anything published on this site.</div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</main>
+<footer class="compose">
+  <form id="form">
+    <textarea id="input" placeholder="Type your question…" aria-label="Your question" rows="1" maxlength="1000"></textarea>
+    <button class="send" id="send" type="submit" aria-label="Send">➤</button>
+  </form>
+  <div class="note" id="note">Answers are generated automatically. Check important information against the sources.</div>
+</footer>
+<script>
+(function(){
+  // English texts: the fallback until /api/ai/site answers. Same keys as ui.widget and ui.page.
+  var T={sources:'Sources:',connectionLost:'The connection was interrupted. Please try again.',sorry:'Sorry, I could not form an answer.'};
+  var API=location.pathname.replace(/\/asystent\/?$/,'');
+  var wrap=document.getElementById('wrap'),main=document.getElementById('main'),intro=document.getElementById('intro');
+  var form=document.getElementById('form'),input=document.getElementById('input'),send=document.getElementById('send');
+  var chips=document.getElementById('chips');
+  var conversationId=null,busy=false;
+
+  input.addEventListener('input',function(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,140)+'px';});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});
+  form.addEventListener('submit',function(e){e.preventDefault();submit();});
+
+  function setText(id,text){var el=document.getElementById(id);if(el&&text)el.textContent=text;}
+  // Example questions: shown only if /api/ai/site sends an examples array. It does not yet (reserved).
+  function renderChips(list){
+    chips.innerHTML='';
+    list.forEach(function(q){var c=document.createElement('button');c.className='chip';c.type='button';c.textContent=q;
+      c.onclick=function(){input.value=q;submit();};chips.appendChild(c);});
+  }
+  // Fills every visible text from the API. A key the API leaves out keeps its English markup.
+  function applyUi(s){
+    var ui=s.ui||{},w=ui.widget||{},p=ui.page||{};
+    if(p.title)document.title=p.title;
+    setText('brand-title',p.title);
+    setText('brand-sub',p.subtitle);
+    setText('home',p.home);
+    setText('intro-heading',p.heading);
+    setText('intro-text',p.intro);
+    setText('note',p.note);
+    if(w.placeholder)input.placeholder=w.placeholder;
+    if(w.inputLabel)input.setAttribute('aria-label',w.inputLabel);
+    if(w.send)send.setAttribute('aria-label',w.send);
+    if(w.sources)T.sources=w.sources;
+    if(w.connectionLost)T.connectionLost=w.connectionLost;
+    if(p.sorry)T.sorry=p.sorry;
+    if(s.language)document.documentElement.lang=s.language;
+    if(Array.isArray(s.examples))renderChips(s.examples.filter(function(q){return typeof q==='string'&&q.trim()&&q.length<=200;}).slice(0,8));
+  }
+
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+  function md(t){
+    t=esc(t);
+    var lines=t.split('\n'),out=[],list=null;
+    function flush(){if(list){out.push('<ul>'+list.join('')+'</ul>');list=null;}}
+    for(var i=0;i<lines.length;i++){
+      var l=lines[i];
+      var m=l.match(/^\s*[-*•]\s+(.*)$/);
+      if(m){(list=list||[]).push('<li>'+inline(m[1])+'</li>');continue;}
+      flush();
+      if(l.trim()==='')continue;
+      out.push('<p>'+inline(l)+'</p>');
+    }
+    flush();
+    return out.join('');
+  }
+  function inline(s){return s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');}
+
+  function bubble(role){
+    intro.style.display='none';
+    var row=document.createElement('div');row.className='msg '+role;
+    var b=document.createElement('div');b.className='bubble';
+    row.appendChild(b);wrap.appendChild(row);scroll();
+    return b;
+  }
+  function scroll(){main.scrollTop=main.scrollHeight;}
+
+  function submit(){
+    var text=input.value.trim();
+    if(!text||busy)return;
+    busy=true;send.disabled=true;
+    bubble('user').textContent=text;
+    input.value='';input.style.height='auto';
+    var b=bubble('bot');
+    b.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';
+    stream(text,b);
+  }
+
+  function stream(text,b){
+    var body={message:text};if(conversationId)body.conversation_id=conversationId;
+    var answer='',sources=null,got=false;
+    fetch(API+'/api/ai/chat/stream',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(res){
+        if(!res.ok||!res.body){return res.json().catch(function(){return{};}).then(function(j){fail(b,j.message);});}
+        var reader=res.body.getReader(),dec=new TextDecoder(),buf='';
+        function pump(){return reader.read().then(function(r){
+          if(r.done){finish();return;}
+          buf+=dec.decode(r.value,{stream:true});
+          var parts=buf.split('\n\n');buf=parts.pop();
+          parts.forEach(function(chunk){
+            var ev='message',data='';
+            chunk.split('\n').forEach(function(line){
+              if(line.indexOf('event:')===0)ev=line.slice(6).trim();
+              else if(line.indexOf('data:')===0)data+=line.slice(5).trim();
+            });
+            if(!data)return;
+            var d;try{d=JSON.parse(data);}catch(e){return;}
+            if(ev==='start'){conversationId=d.conversation_id;}
+            else if(ev==='token'){if(!got){got=true;b.innerHTML='';}answer+=d.text;b.innerHTML=md(answer);scroll();}
+            else if(ev==='done'){answer=d.answer||answer;sources=d.sources;render(b,answer,sources);busy=false;send.disabled=false;}
+            else if(ev==='error'){fail(b,d.message);}
+          });
+          return pump();
+        });}
+        return pump();
+      }).catch(function(){fail(b,null);});
+    function finish(){if(busy){busy=false;send.disabled=false;}}
+  }
+
+  function render(b,answer,sources){
+    b.innerHTML=md(answer||T.sorry);
+    if(sources&&sources.length){
+      var box=document.createElement('div');box.className='sources';
+      box.innerHTML=esc(T.sources)+' '+sources.map(function(s){
+        return s.url?('<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title||s.url)+'</a>'):esc(s.title||'');
+      }).join(' · ');
+      b.appendChild(box);
+    }
+    scroll();
+  }
+  function fail(b,msg){b.innerHTML=md(msg||T.connectionLost);busy=false;send.disabled=false;}
+
+  // The visitor's language: the document's lang when it was set to something other than the "en"
+  // default of this markup, else the browser's. The server answers in the nearest language the site allows.
+  var wanted=document.documentElement.lang;
+  if(!wanted||wanted==='en')wanted=navigator.language||'';
+  fetch(API+'/api/ai/site'+(wanted?'?lang='+encodeURIComponent(wanted):''),{headers:{accept:'application/json'}})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(s){if(s)applyUi(s);})
+    .catch(function(){/* the English markup stays */});
+})();
+</script>
+</body>
+</html>

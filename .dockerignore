@@ -1,0 +1,7 @@
+node_modules
+.cache
+.env
+site-mirror
+data
+tests
+*.md

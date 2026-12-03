@@ -1,0 +1,77 @@
+{
+  "code": "pl",
+  "name": "Polish",
+  "nativeName": "Polski",
+  "detect": {
+    "script": "Latn",
+    "letters": "ąćęłńóśźż",
+    "words": [
+      "gdzie", "jak", "co", "kto", "kiedy", "ile", "czy", "jest", "są", "w", "z", "na", "do", "dla", "się", "nie",
+      "mogę", "można", "kosztuje", "dziękuję", "dzięki", "proszę", "cześć", "dzień", "dobry", "dobrze", "tak",
+      "jaki", "jaka", "jakie", "który", "która", "które", "dlaczego", "skąd", "mam", "mają", "macie", "możecie",
+      "będzie", "będą", "lub", "oraz", "ale", "bez", "od", "cena", "ceny", "cennik", "koszt", "adres", "telefon",
+      "godziny", "otwarcia", "pracujecie", "jesteście", "jesteś", "być", "też", "jeszcze", "teraz", "dzisiaj", "jutro"
+    ]
+  },
+  "chat": {
+    "nameRefusal": "Nie mogę tego potwierdzić na podstawie materiałów strony, dlatego wolę nie odpowiadać, niż podać złe nazwisko. Proszę sformułować pytanie inaczej albo sprawdzić odpowiednią podstronę.",
+    "emptyAnswer": "Nie udało się sformułować odpowiedzi. Proszę spróbować zadać pytanie inaczej.",
+    "blockedAnswer": "Nie mogę pokazać tej odpowiedzi, ponieważ zawiera dane, których nie wolno ujawniać.",
+    "queuedForAdmin": " Pytanie zostało przekazane administratorowi; odpowiedź pojawi się tutaj.",
+    "notInMaterials": "W materiałach strony nie ma nic na ten temat. Jeśli pytanie dotyczy strony, spróbuj sformułować je inaczej.",
+    "listIntro": "Oto co podają strony serwisu:"
+  },
+  "smalltalk": {
+    "greetings": ["cześć", "witam", "dzień\\s+dobry", "dobry\\s+wieczór", "hej", "siema"],
+    "reactions": [
+      "dzięki", "dziękuję", "dziękuje", "dzięki\\s+wielkie", "ok(ej)?", "dobrze", "rozumiem", "jasne", "super",
+      "świetnie", "fajnie", "ha+", "haha\\p{L}*", "tak", "nie", "pa", "do\\s+widzenia", "na\\s+razie"
+    ],
+    "chitchat": ["jak\\s+się\\s+masz", "kim\\s+jesteś", "co\\s+potrafisz", "opowiedz\\s+(dowcip|żart)", "jesteś\\s+(botem|człowiekiem|robotem)"]
+  },
+  "errors": {
+    "llm_busy": "Asystent obsługuje teraz dużo zapytań. Spróbuj ponownie za minutę.",
+    "client_closed": "Zapytanie zostało anulowane.",
+    "llm_timeout": "Asystent nie zdążył odpowiedzieć. Spróbuj ponownie albo uprość pytanie.",
+    "llm_unavailable": "Asystent jest chwilowo niedostępny. Spróbuj ponownie trochę później.",
+    "search_unavailable": "Wyszukiwanie jest chwilowo niedostępne. Spróbuj ponownie trochę później.",
+    "internal_error": "Coś poszło nie tak. Spróbuj ponownie.",
+    "rate_limited": "Zbyt wiele zapytań. Spróbuj ponownie za {seconds} s.",
+    "client_busy": "Twoja poprzednia odpowiedź jest jeszcze generowana. Poczekaj na nią albo ponów zapytanie za kilka sekund.",
+    "message_empty": "Wpisz, proszę, pytanie.",
+    "message_too_long": "Pytanie jest za długie: najwyżej {max} znaków.",
+    "invalid_conversation": "Tej rozmowy nie można już kontynuować. Rozpocznij, proszę, nową.",
+    "body_too_large": "Zapytanie jest za duże.",
+    "invalid_request": "Nie udało się odczytać zapytania. Spróbuj ponownie."
+  },
+  "widget": {
+    "title": "Asystent AI",
+    "subtitle": "Odpowiada na podstawie materiałów strony",
+    "greeting": "Cześć! Odpowiadam na pytania na podstawie materiałów tej strony. W czym mogę pomóc?",
+    "placeholder": "Napisz pytanie…",
+    "inputLabel": "Twoje pytanie",
+    "send": "Wyślij",
+    "stop": "Zatrzymaj odpowiedź",
+    "newChat": "Nowa rozmowa",
+    "close": "Zamknij czat",
+    "open": "Otwórz czat z asystentem AI",
+    "typing": "Asystent pisze",
+    "sources": "Źródła:",
+    "sourceFallback": "Strona",
+    "retry": "Spróbuj ponownie",
+    "note": "Odpowiedzi są generowane automatycznie na podstawie materiałów strony",
+    "stopped": "*Odpowiedź zatrzymana.*",
+    "failed": "Nie udało się uzyskać odpowiedzi. Sprawdź połączenie i spróbuj ponownie.",
+    "connectionLost": "Połączenie zostało przerwane. Spróbuj ponownie.",
+    "navLabel": "Asystent AI"
+  },
+  "page": {
+    "title": "Asystent AI",
+    "subtitle": "Zna materiały strony.",
+    "home": "Do strony",
+    "heading": "Zadaj pytanie",
+    "intro": "Zapytaj o wszystko, co zostało opublikowane na tej stronie.",
+    "note": "Odpowiedzi są generowane automatycznie. Ważne informacje sprawdzaj w źródłach.",
+    "sorry": "Przepraszam, nie udało się sformułować odpowiedzi."
+  }
+}

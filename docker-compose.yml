@@ -1,0 +1,72 @@
+name: minoru-ai
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.19.1
+    container_name: minoru_qdrant
+    restart: unless-stopped
+    ports:
+      # bound to localhost only: the instance has no API key in local development
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # AI backend (chat/search API + widget). Locally it usually runs with "npm start" instead.
+  # Start with: docker compose --profile app up -d --build
+  ai-backend:
+    build: .
+    container_name: minoru_ai_backend
+    profiles: ["app"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      QDRANT_URL: http://qdrant:6333
+      # Native Ollama on the host machine; use http://ollama:11434 with the "ollama" profile
+      OLLAMA_URL: http://host.docker.internal:11434
+      SERVE_SITE_DIR: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - models_cache:/app/.cache/models
+      # Admin users, manual records and quarantine are written here; on the host they survive
+      # re-creating the container. A bind mount keeps the HOST's ownership, overriding the chown
+      # in the Dockerfile, so on Linux create it for uid 1000 (the image's `node` user) before the
+      # first start, or the server cannot write users.json and will not start:
+      #   mkdir -p data && sudo chown -R 1000:1000 data
+      # Docker Desktop on Windows and macOS needs nothing.
+      - ./data:/app/data
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  # Optional: on Windows the native Ollama (GPU) is used by default.
+  # Start the containerized one with: docker compose --profile ollama up -d
+  ollama:
+    image: ollama/ollama:latest
+    container_name: minoru_ollama
+    profiles: ["ollama"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  qdrant_data:
+  ollama_data:
+  models_cache:

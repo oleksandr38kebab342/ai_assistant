@@ -1,0 +1,63 @@
+{
+  "name": "minoru-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local RAG assistant: knowledge ingestion into Qdrant, retrieval and chat over Ollama",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "dev": "tsx watch src/server.ts",
+    "infra:up": "docker compose up -d qdrant",
+    "infra:down": "docker compose down",
+    "knowledge:index": "tsx src/knowledge/cli.ts index",
+    "knowledge:update": "tsx src/knowledge/cli.ts update",
+    "knowledge:delete": "tsx src/knowledge/cli.ts delete",
+    "knowledge:stats": "tsx src/knowledge/cli.ts stats",
+    "knowledge:search": "tsx src/knowledge/cli.ts search",
+    "knowledge:preview": "tsx src/knowledge/cli.ts preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "qa:widget": "node tests/qa/widget-static.mjs",
+    "qa:api": "node tests/qa/api-smoke.mjs",
+    "eval": "tsx tests/eval/run.ts",
+    "eval:llm": "tsx tests/eval/run.ts --llm",
+    "site:scan": "tsx src/site/cli.ts scan",
+    "site:init": "tsx src/site/cli.ts init",
+    "site:export": "tsx src/site/cli.ts export",
+    "site:import": "tsx src/site/cli.ts import"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "@fastify/multipart": "^10.1.6",
+    "@fastify/rate-limit": "^11.2.0",
+    "@fastify/static": "^10.1.4",
+    "@huggingface/transformers": "^4.3.0",
+    "@napi-rs/canvas": "^1.0.9",
+    "@qdrant/js-client-rest": "^1.19.0",
+    "adm-zip": "^0.6.1",
+    "cheerio": "^1.2.0",
+    "domhandler": "^5.0.3",
+    "fastify": "^5.12.5",
+    "franc": "^6.2.0",
+    "mysql2": "^3.24.6",
+    "pg": "^8.23.1",
+    "tesseract.js": "^7.0.0",
+    "tsx": "^4.23.13",
+    "unpdf": "^1.8.1",
+    "zod": "^4.6.5"
+  },
+  "overrides": {
+    "undici": "7.30.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.1",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1"
+  }
+}

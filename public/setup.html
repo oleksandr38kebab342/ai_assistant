@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Налаштування асистента</title>
+<style>
+  :root{--navy:#273c66;--navy-hover:#203154;--blue:#0047ab;--bg:#f3f6f9;--surface:#fff;--tint:#e7f4f6;
+    --ink:#1f1f1f;--ink-2:#4a5560;--muted:#7b858d;--rule:#dfe9eb;--good:#1b8f3a;--bad:#c0392b;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --shadow:0 4px 6px -1px rgba(39,60,102,.10),0 2px 4px -1px rgba(39,60,102,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+  header{background:var(--navy);color:#fff;padding:14px clamp(14px,4vw,28px);display:flex;align-items:center;gap:12px}
+  .logo{width:36px;height:36px;border-radius:9px;background:#fff;color:var(--navy);display:flex;
+    align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+  header h1{font-size:16px;margin:0;font-weight:800}
+  header p{font-size:12px;color:#c9d4e8;margin:0;font-weight:600}
+  main{max-width:820px;margin:0 auto;padding:clamp(16px,4vw,30px) clamp(14px,4vw,28px) 70px}
+  .lead{color:var(--ink-2);font-size:14px;margin:0 0 18px}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px;
+    margin-bottom:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:17px;margin:0 0 4px;color:var(--navy);font-weight:800}
+  .hint{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+  label{display:block;font-size:12.5px;color:var(--ink-2);font-weight:700;margin:12px 0 5px}
+  input{width:100%;font:15px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);
+    border-radius:10px;padding:11px 13px;outline:none}
+  input:focus{border-color:var(--blue)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
+  button{font:800 14px/1 var(--sans);border:none;border-radius:999px;padding:12px 22px;cursor:pointer}
+  button.primary{background:var(--navy);color:#fff}button.primary:hover{background:var(--navy-hover)}
+  button:disabled{opacity:.55;cursor:default}
+  .actions{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .msg{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+  .restart-notice{margin-top:10px;padding:10px 12px;border:2px solid var(--good);border-radius:10px;font-size:16px;font-weight:800;color:var(--ink)}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0 0;font-size:14px}
+  dt{color:var(--muted);font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+  ul.links{list-style:none;margin:12px 0 0;padding:0}
+  ul.links li{padding:8px 0;border-top:1px solid var(--rule);font-size:13px;overflow-wrap:anywhere}
+  ul.links a{color:var(--blue)}
+  .warn{margin:12px 0 0;padding:10px 12px;background:#fff7e6;border:1px solid #f0d9a8;
+    border-radius:10px;font-size:13px;color:#7a5200}
+  .next ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-2)}
+  .next li{margin:6px 0}
+  code{font:.9em ui-monospace,Consolas,monospace;background:var(--tint);padding:.15em .4em;
+    border-radius:4px;overflow-wrap:anywhere}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo" aria-hidden="true">AI</span>
+  <div><h1>Налаштування асистента</h1><p>Перший запуск · підключення сайту</p></div>
+</header>
+<main>
+  <p class="lead">Вкажіть адресу сайту, перевірте, які сторінки знайдено, і завантажте site pack для імпорту.</p>
+
+  <section class="card" aria-labelledby="scan-title">
+    <h2 id="scan-title">1. Сканування сайту</h2>
+    <p class="hint">Увійдіть в <code>/admin</code> як власник або адміністратор — тоді токен не потрібен. Інакше: токен з <code>ADMIN_TOKEN</code> у <code>.env</code> (діє лише з <code>ALLOW_ADMIN_TOKEN=true</code>); він не зберігається на сторінці. Після першого успішного застосування майстер закривається.</p>
+    <form id="scan-form">
+      <label for="token">Токен адміністратора (не потрібен, якщо ви увійшли в /admin)</label>
+      <input id="token" name="token" type="password" autocomplete="current-password">
+      <label for="url">Адреса сайту</label>
+      <input id="url" name="url" type="url" inputmode="url" placeholder="https://example.com" required>
+      <div class="actions">
+        <button class="primary" id="scan-btn" type="submit">Сканувати</button>
+        <span class="msg" id="scan-msg" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">2. Що знайдено</h2>
+    <dl>
+      <dt>Заголовок</dt><dd id="r-title">—</dd>
+      <dt>Посилань</dt><dd id="r-count">0</dd>
+      <dt>Sitemap</dt><dd id="r-sitemap">—</dd>
+      <dt>Платформа</dt><dd id="r-platform">—</dd>
+    </dl>
+    <p class="hint" id="r-links-note" hidden></p>
+    <ul class="links" id="r-links"></ul>
+    <p class="warn" id="r-warnings" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="pack-title">
+    <h2 id="pack-title">3. Site pack</h2>
+    <p class="hint">Параметри установки. Ідентифікатор можна залишити порожнім — його буде складено з адреси.</p>
+    <form id="pack-form">
+      <label for="name">Назва</label>
+      <input id="name" name="name" type="text" maxlength="120" placeholder="Наприклад: Сайт інституту" required>
+      <div class="row">
+        <div>
+          <label for="id">Ідентифікатор (необов’язково)</label>
+          <input id="id" name="id" type="text" pattern="[a-z0-9][a-z0-9-]{1,62}" placeholder="автоматично">
+        </div>
+        <div>
+          <label for="locale">Мова</label>
+          <input id="locale" name="locale" type="text" pattern="[a-z]{2}(-[A-Z]{2})?" value="uk" maxlength="5">
+        </div>
+        <div>
+          <label for="max-pages">Максимум сторінок</label>
+          <input id="max-pages" name="maxPages" type="number" min="1" max="5000" step="1" value="500" inputmode="numeric">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="pack-btn" type="submit">Завантажити site pack</button>
+        <button class="primary" id="apply-btn" type="button">Застосувати й проіндексувати</button>
+        <span class="msg" id="pack-msg" role="status" aria-live="polite"></span>
+      </div>
+      <div class="msg" id="apply-msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="card next" aria-labelledby="next-title">
+    <h2 id="next-title">Далі</h2>
+    <p class="hint">Натисніть «Застосувати й проіндексувати» — конфіги запишуться, індексація піде у фоні. Після завершення перезапустіть сервер, щоб застосувати site pack.</p>
+    <p class="hint">Або зробіть це вручну:</p>
+    <ol>
+      <li><code>npm run site:import -- --from &lt;file&gt;</code> — запише <code>site.config.json</code> і <code>knowledge.config.json</code>.</li>
+      <li><code>npm run knowledge:index -- --force</code> — проіндексує сторінки сайту.</li>
+    </ol>
+  </section>
+</main>
+<script>
+  // The API sits next to this page: "" at the root, "/assistant" behind a proxy sub-path.
+  const API = location.pathname.replace(/\/setup\/?$/, '');
+  const $ = (id) => document.getElementById(id);
+  const token = () => $('token').value.trim();
+  // The shared token is optional: a signed-in admin in the same browser needs none. The header goes only with a value.
+  const authHeaders = () => {
+    const headers = { 'content-type': 'application/json' };
+    if (token()) headers['x-admin-token'] = token();
+    return headers;
+  };
+  const url = () => $('url').value.trim();
+  // The sitemap fact from the last successful scan, with the origin it was measured on.
+  let sitemapScan = null;
+
+  // The fact is about the origin, so a pack for another origin must not reuse it.
+  function sitemapFact() {
+    try {
+      const origin = new URL(url()).origin;
+      return sitemapScan && sitemapScan.origin === origin ? { useSitemap: sitemapScan.found, platform: sitemapScan.platform } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function message(el, text, kind) {
+    el.textContent = text;
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  async function failure(res) {
+    try {
+      const body = await res.json();
+      return body.message || body.error || ('HTTP ' + res.status);
+    } catch {
+      return 'HTTP ' + res.status;
+    }
+  }
+
+  function slug(host) {
+    const text = host.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return /^[a-z0-9]/.test(text) ? text : 'site-' + text;
+  }
+
+  $('scan-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const msg = $('scan-msg');
+    message(msg, 'Сканування…');
+    $('scan-btn').disabled = true;
+    try {
+      const res = await fetch(API + '/api/setup/scan', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: authHeaders(),
+        body: JSON.stringify({ url: url() }),
+      });
+      if (!res.ok) return message(msg, await failure(res), 'err');
+      const data = await res.json();
+      $('r-title').textContent = data.site.title || '—';
+      $('r-count').textContent = String(data.links.length);
+      $('r-sitemap').textContent = data.sitemapFound ? 'знайдено' : 'не знайдено';
+      $('r-platform').textContent = data.platform && data.platform !== 'unknown' ? data.platform : 'не визначено';
+      sitemapScan = { origin: new URL(data.site.url).origin, found: data.sitemapFound === true, platform: data.platform || undefined };
+      const links = $('r-links');
+      links.replaceChildren();
+      for (const link of data.links.slice(0, 20)) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = link;
+        a.textContent = link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        li.append(a);
+        links.append(li);
+      }
+      const note = $('r-links-note');
+      note.hidden = data.links.length <= 20;
+      note.textContent = 'Показано перші 20 із ' + data.links.length + '.';
+      const warnings = $('r-warnings');
+      warnings.hidden = data.warnings.length === 0;
+      warnings.textContent = data.warnings.join(' ');
+      $('result').hidden = false;
+      if (!$('name').value.trim()) $('name').value = data.site.host;
+      if (!$('id').value.trim()) $('id').placeholder = slug(data.site.host);
+      message(msg, 'Готово.', 'ok');
+    } catch (e) {
+      message(msg, 'Мережа недоступна: ' + e.message, 'err');
+    } finally {
+      $('scan-btn').disabled = false;
+    }
+  });
+
+  $('pack-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const msg = $('pack-msg');
+    if (!url()) return message(msg, 'Введіть адресу сайту в кроці 1.', 'err');
+    const fact = sitemapFact();
+    if (!fact) return message(msg, 'Спершу скануйте цю адресу в кроці 1.', 'err');
+    message(msg, 'Формування…');
+    $('pack-btn').disabled = true;
+    try {
+      const maxPages = Number($('max-pages').value);
+      const payload = {
+        url: url(),
+        name: $('name').value.trim(),
+        id: $('id').value.trim() || undefined,
+        locale: $('locale').value.trim() || undefined,
+        maxPages: Number.isInteger(maxPages) && maxPages >= 1 ? maxPages : undefined,
+        ...fact,
+      };
+      const res = await fetch(API + '/api/setup/pack', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: authHeaders(),
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) return message(msg, await failure(res), 'err');
+      const disposition = res.headers.get('content-disposition') || '';
+      const match = /filename="([^"]+)"/.exec(disposition);
+      const objectUrl = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = objectUrl;
+      a.download = match ? match[1] : 'site-pack.json';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      message(msg, 'Файл завантажено.', 'ok');
+    } catch (e) {
+      message(msg, 'Мережа недоступна: ' + e.message, 'err');
+    } finally {
+      $('pack-btn').disabled = false;
+    }
+  });
+
+  $('apply-btn').addEventListener('click', async () => {
+    const msg = $('apply-msg');
+    if (!url()) return message(msg, 'Введіть адресу сайту в кроці 1.', 'err');
+    if (!$('name').value.trim()) return message(msg, 'Впишіть назву сайту.', 'err');
+    const fact = sitemapFact();
+    if (!fact) return message(msg, 'Спершу скануйте цю адресу в кроці 1.', 'err');
+    const maxPages = Number($('max-pages').value);
+    const payload = {
+      url: url(),
+      name: $('name').value.trim(),
+      id: $('id').value.trim() || undefined,
+      locale: $('locale').value.trim() || undefined,
+      maxPages: Number.isInteger(maxPages) && maxPages >= 1 ? maxPages : undefined,
+      ...fact,
+    };
+    $('apply-btn').disabled = true;
+    message(msg, 'Записую конфіги…');
+    try {
+      const send = (force) =>
+        fetch(API + '/api/setup/apply', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: authHeaders(),
+          body: JSON.stringify(force ? { ...payload, force: true } : payload),
+        });
+      // Without force the API answers 409 when this install is already configured. The page used
+      // to always send force, so opening the wizard on a working site overwrote its configs
+      // without asking. Now overwriting is the operator's explicit choice.
+      let res = await send(false);
+      if (res.status === 409) {
+        const confirmed = confirm(
+          'Цей сервер уже налаштовано. Перезаписати site.config.json і knowledge.config.json? ' +
+            'Поточні налаштування сайту буде втрачено, а індекс перебудовано з нуля.',
+        );
+        if (!confirmed) {
+          message(msg, 'Скасовано. Наявні налаштування не змінено.');
+          $('apply-btn').disabled = false;
+          return;
+        }
+        res = await send(true);
+      }
+      if (!res.ok) {
+        message(msg, await failure(res), 'err');
+        $('apply-btn').disabled = false;
+        return;
+      }
+      const { jobId } = await res.json();
+      message(msg, 'Індексація… це може тривати кілька хвилин.');
+      const poll = async () => {
+        try {
+          const status = await fetch(API + '/api/setup/job/' + encodeURIComponent(jobId), {
+            credentials: 'same-origin',
+            headers: authHeaders(),
+          });
+          // A rate limit or a server hiccup says nothing about the indexing: wait longer and ask again.
+          if (status.status === 429 || status.status >= 500) {
+            setTimeout(poll, 5000);
+            return;
+          }
+          if (!status.ok) {
+            $('apply-btn').disabled = false;
+            message(msg, await failure(status), 'err');
+            return;
+          }
+          const job = await status.json();
+          if (job.state === 'running') {
+            setTimeout(poll, 2000);
+            return;
+          }
+          $('apply-btn').disabled = false;
+          if (job.state === 'done') {
+            message(msg, 'Готово: ' + job.documents + ' документів, ' + job.chunks + ' фрагментів.', 'ok');
+            if (job.warnings && job.warnings.length) {
+              const head = document.createElement('div');
+              head.textContent = 'Увага: деякі джерела прочитано не повністю:';
+              const list = document.createElement('ul');
+              list.className = 'links';
+              for (const warning of job.warnings) {
+                const item = document.createElement('li');
+                item.textContent = warning;
+                list.append(item);
+              }
+              msg.append(head, list);
+            }
+            if (job.restartRequired) {
+              const notice = document.createElement('div');
+              notice.className = 'restart-notice';
+              notice.textContent = 'Перезапустіть сервер, щоб нові налаштування набули чинності.';
+              msg.append(notice);
+            }
+          } else {
+            message(msg, 'Помилка індексації: ' + (job.error || 'невідома'), 'err');
+          }
+        } catch (e) {
+          $('apply-btn').disabled = false;
+          message(msg, 'Не вдалося отримати стан: ' + e.message, 'err');
+        }
+      };
+      poll();
+    } catch (e) {
+      $('apply-btn').disabled = false;
+      message(msg, 'Мережа недоступна: ' + e.message, 'err');
+    }
+  });
+</script>
+</body>
+</html>

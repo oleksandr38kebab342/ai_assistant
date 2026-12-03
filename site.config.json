@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "institute-chnu",
+  "name": "Асистент інституту",
+  "locale": "uk",
+  "domains": ["ptcsi.chnu.edu.ua"],
+  "branding": {
+    "title": "Асистент інституту",
+    "color": "#0047ab",
+    "position": "right"
+  },
+  "chat": {
+    "tone": "polite",
+    "maxWords": 120,
+    "requireTopic": false,
+    "topics": ["інститут", "університет", "кафедр", "спеціальн", "освітн", "програм", "вступ", "абітур", "навчан", "магістр", "бакалавр", "аспірант", "гуртожит", "стипенд", "розклад", "сесі", "викладач", "директор", "дирекц", "декан", "деканат", "контакт", "зв'яз", "звʼяз", "зв’яз", "зателефон", "email", "e-mail", "приймальн", "кабінет", "аудитор", "адрес", "телефон", "пошта", "вартіст", "цін", "кошту", "оплат", "плат", "документ", "студент", "самоврядуван", "міжнарод", "новини", "історі", "лаборатор", "бібліотек", "профорієнтац", "institute", "university", "study", "tuition", "admission", "contact", "address", "director", "department", "dormitory", "schedule", "student", "teacher", "price", "cost", "faculty", "specialty"]
+  },
+  "retrieval": {
+    "topK": 5,
+    "contextChunks": 3,
+    "hybrid": true
+  },
+  "widget": {
+    "allowedOrigins": []
+  },
+  "limits": {
+    "requestsPerMinute": 20,
+    "maxMessageChars": 1000
+  },
+  "pages": {
+    "assistant": true
+  }
+}

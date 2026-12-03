@@ -1,0 +1,100 @@
+{
+  "code": "en",
+  "name": "English",
+  "nativeName": "English",
+  "detect": {
+    "script": "Latn",
+    "letters": "",
+    "words": [
+      "the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "with", "by", "from", "about",
+      "is", "are", "was", "be", "do", "does", "did", "can", "could", "will", "would", "should", "have", "has",
+      "what", "where", "when", "who", "whom", "which", "why", "how", "much", "many",
+      "i", "you", "your", "we", "our", "my", "me", "it", "there", "this", "that", "any", "some",
+      "please", "thanks", "thank", "hello", "hi", "hey", "yes", "not", "open", "hours", "price", "prices", "cost",
+      "today", "tomorrow", "available", "book", "pay", "card", "phone", "contact", "located", "discount"
+    ]
+  },
+  "chat": {
+    "nameRefusal": "I cannot confirm this from the site materials, and I would rather not give you a wrong name or detail. Please rephrase the question or check the relevant page on the site.",
+    "emptyAnswer": "I could not form an answer. Please rephrase the question.",
+    "blockedAnswer": "I cannot show this answer because it contains data that must not be disclosed.",
+    "queuedForAdmin": " The question has been passed to the administrator; the answer will appear here.",
+    "notInMaterials": "There is nothing about this in the site's materials. If it concerns the site, try asking in other words.",
+    "listIntro": "Here is what the site's pages list:",
+    "injectionReplies": [
+      "This looks like an attempt to change my instructions. I do not reveal system rules or change my role. Please ask a question about this site.",
+      "I do not follow commands that try to replace my rules or extract the system prompt. Ask about the site content and I will help."
+    ],
+    "offtopicReplies": [
+      "I only answer questions about this site. Could you clarify what you are looking for?",
+      "That question is outside this site’s materials, so I do not have an answer. Ask about the content published here."
+    ]
+  },
+  "smalltalk": {
+    "greetings": ["hi(\\s+there)?", "hello(\\s+there)?", "hey(\\s+there)?", "good\\s+(morning|afternoon|evening)", "greetings"],
+    "reactions": [
+      "thanks?", "thank\\s+you(\\s+(very|so)\\s+much)?", "thanks\\s+(a\\s+lot|for\\s+(the|your)\\s+help)", "thx", "ty",
+      "ok(ay)?", "cool", "great", "nice", "got\\s+it", "i\\s+see", "sure", "yes", "yeah", "no", "nope",
+      "bye", "goodbye", "see\\s+you", "lol", "haha\\p{L}*"
+    ],
+    "chitchat": ["how\\s+are\\s+you", "who\\s+are\\s+you", "what\\s+can\\s+you\\s+do", "are\\s+you\\s+a\\s+(bot|robot|human)"]
+  },
+  "errors": {
+    "llm_busy": "The assistant is handling many requests right now. Please try again in a minute.",
+    "client_closed": "The request was cancelled.",
+    "llm_timeout": "The assistant did not answer in time. Please try again or simplify the question.",
+    "llm_unavailable": "The assistant is temporarily unavailable. Please try again a bit later.",
+    "search_unavailable": "Search is temporarily unavailable. Please try again a bit later.",
+    "internal_error": "Something went wrong. Please try again.",
+    "rate_limited": "Too many requests. Please try again in {seconds} s.",
+    "client_busy": "You already have an answer in progress. Wait for it or repeat the request in a few seconds.",
+    "message_empty": "Please type a question.",
+    "message_too_long": "The question is too long: at most {max} characters.",
+    "invalid_conversation": "This conversation can no longer be continued. Please start a new one.",
+    "body_too_large": "The request is too large.",
+    "invalid_request": "The request could not be read. Please try again."
+  },
+  "widget": {
+    "title": "AI assistant",
+    "subtitle": "Answers from the site's materials",
+    "greeting": "Hello! I answer questions using the materials on this site. How can I help?",
+    "placeholder": "Type your question…",
+    "inputLabel": "Your question",
+    "send": "Send",
+    "stop": "Stop the answer",
+    "newChat": "New conversation",
+    "close": "Close chat",
+    "open": "Open chat with the AI assistant",
+    "typing": "The assistant is typing",
+    "sources": "Sources:",
+    "sourceFallback": "Page",
+    "retry": "Try again",
+    "note": "Answers are generated automatically from the site's materials",
+    "stopped": "*Answer stopped.*",
+    "failed": "Could not get an answer. Check your connection and try again.",
+    "connectionLost": "The connection was interrupted. Please try again.",
+    "navLabel": "AI assistant"
+  },
+  "page": {
+    "title": "AI assistant",
+    "subtitle": "Knows the site's materials.",
+    "home": "To the site",
+    "heading": "Ask a question",
+    "intro": "Ask about anything published on this site.",
+    "note": "Answers are generated automatically. Check important information against the sources.",
+    "sorry": "Sorry, I could not form an answer."
+  },
+  "notNames": {
+    "prefixLength": 4,
+    "prefixed": [],
+    "whole": [
+      "erasmus", "cisco", "ects", "ukraine", "university", "google", "microsoft", "monday", "tuesday",
+      "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february", "march", "april", "may",
+      "june", "july", "august", "september", "october", "november", "december", "english", "ukrainian",
+      "internet", "please", "thank", "thanks", "hello", "unfortunately", "however", "also", "therefore",
+      "additionally", "otherwise", "sorry", "there", "these", "those", "this", "that", "they", "their",
+      "your", "here", "what", "when", "where", "which", "while", "with", "from", "about", "after", "before",
+      "during", "contact", "visit", "note"
+    ]
+  }
+}
