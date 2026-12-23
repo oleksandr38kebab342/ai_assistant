@@ -1,5 +1,24 @@
 # Універсальний RAG-асистент для сайтів
 
+## In English
+
+A self-hosted RAG assistant that answers visitors' questions **only from a website's own material**
+and lists the source page under each answer. It ships as a chat widget, an admin panel and a setup
+wizard; everything site-specific lives in configuration.
+
+- **Pipeline:** ingest (HTML folder, crawler, files, PDF with OCR, SQL, JSON API) → chunking →
+  local embeddings → Qdrant → hybrid retrieval (dense + BM25-style, RRF) → LLM → answer guards
+- **Stack:** TypeScript (ESM), Node.js 22+, Fastify 5, Qdrant, Ollama or any OpenAI-compatible API,
+  transformers.js, Zod, Vitest, Docker Compose
+- **Start:** `npm ci`, `cp .env.example .env`, `npm run infra:up`, `ollama pull qwen3:4b-instruct`,
+  `npm run knowledge:index`, `npm start`, then open http://127.0.0.1:8787/ (details in
+  [Перший запуск](#перший-запуск); the documentation is in Ukrainian)
+- **Demo data:** [`site-mirror/`](site-mirror/) is a copy of publicly available pages of the
+  [Institute of Physical, Technical and Computer Sciences, ChNU](https://ptcsi.chnu.edu.ua) website.
+  It is input data for the assistant, not part of its code; the content belongs to its publisher.
+
+## Про проєкт
+
 Асистент відповідає на питання відвідувачів сайту, спираючись **лише** на матеріали цього сайту,
 і показує сторінку-джерело під кожною відповіддю. Перший сайт, на якому він працює, — сайт
 Навчально-наукового інституту фізико-технічних та комп'ютерних наук ЧНУ; усе, що стосується
@@ -8,6 +27,53 @@
 За замовчуванням усе працює на ваших машинах: мовна модель в Ollama на GPU, векторна база Qdrant
 у контейнері, модель ембедингів у процесі Node. Хмарні резервні моделі (Gemini, DeepSeek) —
 лише якщо їх явно ввімкнути в `.env`. Жодної телеметрії.
+
+## Архітектура і стек
+
+```
+Джерела (HTML-тека, краулер, файли, PDF/OCR, SQL, JSON API, ручні відповіді)
+   │ індексація: очищення → скан на ін'єкції → фрагменти → ембединги (transformers.js)
+   ▼
+Qdrant (dense + sparse вектори)
+   ▲ гібридний пошук + RRF
+   │
+Віджет ──HTTP/SSE──▶ Fastify API ──▶ LLM (Ollama / OpenAI-сумісний API) ──▶ запобіжники ──▶ відповідь + джерела
+```
+
+TypeScript (ESM), Node.js ≥ 22, Fastify 5, Qdrant, Ollama, Zod, Vitest, Docker Compose.
+
+## Що потрібно
+
+| | Версія | Навіщо |
+|---|---|---|
+| Node.js | ≥ 22 (перевірено на 26.7) | рантайм, нативний fetch |
+| Docker | будь-який свіжий | контейнер Qdrant |
+| Ollama | нативний, з доступом до GPU | мовна модель |
+| GPU | від 6 ГіБ VRAM | модель Q4_K_M повністю на карті |
+
+Менше VRAM — доведеться знижувати `LLM_NUM_GPU`, і швидкість падає втричі. Модель може працювати
+на окремій машині з відеокартою: сервіс звертається до неї за `OLLAMA_URL`.
+
+## Перший запуск
+
+```bash
+npm ci
+cp .env.example .env             # значення за замовчуванням робочі
+npm run infra:up                 # Qdrant на 127.0.0.1:6333
+npm run knowledge:index          # ~3 хв: читає джерела й будує індекс (потрібен інтернет)
+npm start                        # API та віджет на 127.0.0.1:8787
+```
+
+Модель треба один раз завантажити: `ollama pull qwen3:4b-instruct`.
+Відкрити http://127.0.0.1:8787/ — це локальна копія сайту з вбудованим віджетом чату.
+
+Перевірити, що все піднялося:
+
+```bash
+curl -s http://127.0.0.1:8787/api/ai/health
+```
+
+Відповідь має містити `"status":"ok"`, `"model_available":true` і кількість точок у Qdrant.
 
 ## Site pack (універсальність)
 
@@ -103,39 +169,6 @@ Site pack керує мовою, топіками, лімітами, CORS і ret
 - не принижує людину за національність, стать, релігію, зовнішність чи здоров'я — мат летить
   у бік дурної спроби, а не в бік людини.
 
-## Що потрібно
-
-| | Версія | Навіщо |
-|---|---|---|
-| Node.js | ≥ 22 (перевірено на 26.7) | рантайм, нативний fetch |
-| Docker | будь-який свіжий | контейнер Qdrant |
-| Ollama | нативний, з доступом до GPU | мовна модель |
-| GPU | від 6 ГіБ VRAM | модель Q4_K_M повністю на карті |
-
-Менше VRAM — доведеться знижувати `LLM_NUM_GPU`, і швидкість падає втричі. Модель може працювати
-на окремій машині з відеокартою: сервіс звертається до неї за `OLLAMA_URL`.
-
-## Перший запуск
-
-```bash
-npm ci
-cp .env.example .env             # значення за замовчуванням робочі
-npm run infra:up                 # Qdrant на 127.0.0.1:6333
-npm run knowledge:index          # ~3 хв: читає джерела й будує індекс
-npm start                        # API та віджет на 127.0.0.1:8787
-```
-
-Модель треба один раз завантажити: `ollama pull qwen3:4b-instruct`.
-Відкрити http://127.0.0.1:8787/ — це локальна копія сайту з вбудованим віджетом чату.
-
-Перевірити, що все піднялося:
-
-```bash
-curl -s http://127.0.0.1:8787/api/ai/health
-```
-
-Відповідь має містити `"status":"ok"`, `"model_available":true` і кількість точок у Qdrant.
-
 ## Щоденні команди
 
 | Команда | Що робить |
@@ -148,7 +181,7 @@ curl -s http://127.0.0.1:8787/api/ai/health
 | `npm run knowledge:search "питання"` | показати, що знаходить пошук (без маршрутизації питань, якою користується чат) |
 | `npm test` | юніт-тести |
 | `npm run test:integration` | інтеграційні (потрібен живий Qdrant) |
-| `npm run eval` | метрики пошуку на 106 питаннях із відомими джерелами, ~40 с, без моделі |
+| `npm run eval` | метрики пошуку на 111 питаннях із відомими джерелами, ~40 с, без моделі |
 | `npm run eval -- --llm` | повний прогін з генерацією, ~15 хв (потрібен запущений сервер) |
 | `npm run qa:api` | смоук-перевірки API: валідація, ліміти, CORS, SSE, ін'єкції |
 | `npm run qa:widget` | статичні перевірки віджета |
@@ -156,8 +189,9 @@ curl -s http://127.0.0.1:8787/api/ai/health
 
 ## Оновлення даних
 
-Зараз головне джерело — локальна копія сайту в `site-mirror/`. Вона не оновлюється сама.
-PDF за посиланнями та 12 зовнішніх сторінок асистент завантажує сам при кожній індексації.
+Зараз головне джерело — `site-mirror/`: копія загальнодоступних сторінок сайту
+[ptcsi.chnu.edu.ua](https://ptcsi.chnu.edu.ua). Вона не оновлюється сама.
+PDF за посиланнями та 15 зовнішніх сторінок асистент завантажує сам при кожній індексації.
 
 Щоб перейти на живий сайт, у [knowledge.config.json](knowledge.config.json) увімкніть краулерне
 джерело з `startUrl: "https://ptcsi.chnu.edu.ua/"` (`enabled: true`) і вимкніть `html-dir`.
@@ -203,7 +237,7 @@ tests/
   integration/   тести проти живого Qdrant (`npm run test:integration`)
   eval/          набір із 123 питань і харнес метрик
   qa/            смоук-перевірки API та віджета
-site-mirror/     локальна копія сайту (джерело даних і демо-сторінки)
+site-mirror/     копія загальнодоступних сторінок ptcsi.chnu.edu.ua (дані та демо-сторінки)
 public/widget.js віджет чату без залежностей
 scripts/         службові скрипти (створення адміністратора)
 ```
