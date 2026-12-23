@@ -63,7 +63,7 @@ async function evalRetrieval(): Promise<void> {
   // The same resolution the server runs: the site pack and the env keys decide TOP_K and the mode, not env defaults alone.
   const config = resolveConfig(env, loadSiteConfig(env.SITE_CONFIG), loadKnowledgeConfig(env.KNOWLEDGE_CONFIG), explicitEnvKeys);
   const { topK, mode } = config.retrieval;
-  const retriever = createRetriever(env, embedder, new KnowledgeRepository(client, env.QDRANT_COLLECTION), reranker, { topK, mode });
+  const retriever = createRetriever(env, embedder, new KnowledgeRepository(client, config.qdrantCollection), reranker, { topK, mode });
   let retrievalTotalMs = 0;
 
   const withSources = questions.filter((q) => q.sources?.length);

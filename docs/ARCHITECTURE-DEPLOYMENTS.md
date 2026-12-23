@@ -259,11 +259,10 @@ QUARANTINE_DIR=./data/a/quarantine    QUARANTINE_DIR=./data/b/quarantine
 - Якщо ключа немає, а є `site.config.json`, колекція стає `<site id>_knowledge`, наприклад
   `institute-chnu_knowledge`. Сервер тоді не стартує з підказкою. Варіанти: дописати
   `QDRANT_COLLECTION=minoru_knowledge` або перебудувати індекс (`npm run knowledge:index`).
-- Без `site.config.json` лишається `minoru_knowledge`.
+- Без `site.config.json` типова колекція — `site_knowledge`; наявний індекс `minoru_knowledge` і тоді
+  знаходиться, з попередженням на старті.
 - Cookie адмінки перейменовується на `assistant_session_<id>`: після оновлення всі один раз
   входять знову (сесії й так живуть лише в пам'яті до перезапуску).
-- `tests/eval/run.ts` досі бере `env.QDRANT_COLLECTION` напряму, тобто legacy-ім'я; для eval
-  проти нової колекції задайте її явно.
 
 ## Наступні кроки (не зроблено)
 

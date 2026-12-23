@@ -43,7 +43,7 @@ Fastify 5 (Node 22)
 | Джерела | HTML-тека, краулер, файли, SQL, ручні Q&A | `src/knowledge/loaders/*` |
 | Чанкер | ріже документи на фрагменти з перекриттям | `src/knowledge/chunker.ts` |
 | Ембединги | локальна модель e5-small, 384 виміри | `src/rag/embedding.ts` |
-| Векторна БД | Qdrant, колекція `minoru_knowledge` + alias | `src/qdrant/*` |
+| Векторна БД | Qdrant, колекція `<site id>_knowledge` + alias | `src/qdrant/*` |
 | Пошук | dense + sparse, зважений RRF, опційний reranker | `src/rag/retrieval.ts` |
 | Чат | SSE, історія, бюджет токенів, guards | `src/chat/*` |
 | LLM | Ollama або OpenAI-сумісний API | `src/ollama/client.ts`, `src/llm/openai.ts` |

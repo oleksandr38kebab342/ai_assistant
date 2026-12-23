@@ -42,7 +42,6 @@
 ### Тести
 - `tests/unit/security.test.ts`: 15+ кейсів — ignore-instructions (en/uk/ru), delimiter forgery,
   hidden Unicode, base64, exfiltration, output secrets, context escape.
-- Загальний набір: **406 unit-тестів**.
 
 ### Доступ адміністратора (одне правило)
 Адмінка (`/api/admin/*`), майстер (`/api/setup/*`) і `/api/ai/search` питають одну функцію `authorize`
