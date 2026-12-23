@@ -52,7 +52,7 @@
     "zod": "^4.6.5"
   },
   "overrides": {
-    "undici": "7.30.0"
+    "undici": "7.30.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.1",
