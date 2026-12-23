@@ -9,7 +9,10 @@ site-mirror/media.chnu.edu.ua/
 
 # Runtime state: admin users, password hashes, plaintext initial password, audit log,
 # manual records and quarantine. Never commit — see docs/SECURITY.md.
-data/
+data/*
+!data/knowledge/
+data/knowledge/*
+!data/knowledge/.gitkeep
 # Deploy artifacts and site mirrors (large, and may carry site config)
 *.zip
 *.tgz
