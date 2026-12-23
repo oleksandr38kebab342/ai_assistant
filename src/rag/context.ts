@@ -9,8 +9,16 @@ interface BuiltContext {
 }
 
 // Retrieved text is data, never markup: it must not be able to close the context block.
+const DELIMITER_TAG = /<\s*\/?\s*(context|document|system|instructions?)\b[^>]*>/gi;
+
+// Repeated until nothing changes: removing the inner tag of "<</context>/context>" assembles a new one.
 function sanitize(text: string): string {
-  return text.replace(/<\/?\s*(context|document|system|instructions?)\b[^>]*>/gi, '');
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(DELIMITER_TAG, '');
+  } while (text !== previous);
+  return text;
 }
 
 function formatDate(iso: string | undefined): string | undefined {
